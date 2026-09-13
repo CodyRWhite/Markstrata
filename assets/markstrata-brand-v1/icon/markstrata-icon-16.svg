@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="Markstrata">
+  <title>Markstrata</title>
+  <rect width="16" height="16" rx="3.6" fill="#0F7B86"/>
+  <rect x="3.5" y="3.75" width="9" height="2" rx="1" fill="#FFFFFF"/>
+  <path d="M4.5 8.25 L8 11.25 L11.5 8.25" fill="none" stroke="#F0B24A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
