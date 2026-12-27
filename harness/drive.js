@@ -3456,6 +3456,95 @@ const LIBRARY_PATH = '/sites/demo/Documents';
     if (!outcome.panelGone) throw new Error('the panel is still there');
   });
 
+  /*
+   * A page whose typed-in text SharePoint had already rewritten.
+   *
+   * The wiki-link processor turns a [[Name]] in the saved page into an anchor,
+   * and text with one in it is dropped when the page is opened. What is said
+   * about that differs by who is looking: a reader gets the notice and nothing
+   * else, and an author gets the notice with the way to put the text back
+   * still under it. The second half once came without the editor, and was
+   * corrected by reading the code alone, because nothing here could open a
+   * page as saved.
+   */
+  const openDamaged = (harnessName, property, text) => page.evaluate(async (given) => {
+    const harness = window[given.harnessName];
+    const read = () => {
+      const host = document.querySelector('#host');
+      const notices = [...host.querySelectorAll('.strata-status')]
+        .filter((el) => (el.textContent || '').indexOf('was damaged when the page was saved') !== -1);
+      const setUp = host.querySelector('.strata-unconfigured');
+      return {
+        notices: notices.length,
+        tone: notices.length ? notices[0].getAttribute('data-tone') : '',
+        visible: notices.length ? notices[0].getBoundingClientRect().height > 0 : false,
+        setUp: !!setUp,
+        noticeFirst: !!(notices.length && setUp
+          && (notices[0].compareDocumentPosition(setUp) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        leaked: (host.textContent || '').indexOf('ms-missinglink') !== -1
+          || !!host.querySelector('a.ms-missinglink'),
+        text: (host.textContent || '')
+      };
+    };
+    const saved = JSON.stringify({ contentSource: 'manual', [given.property]: given.text });
+
+    const outcome = await harness.startSaved(saved, false);
+    const reader = read();
+    await harness.startSaved(saved, true);
+    const author = read();
+    const kept = harness.settings()[given.property];
+
+    /* The text put back in the pane, which is what the notice asks for. */
+    harness.change(given.property, 'Typed in again.');
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const mended = read();
+    harness.editing(false);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    const mendedForReader = read();
+
+    return { started: outcome.started, reader, author, kept, mended, mendedForReader };
+  }, { harnessName, property, text });
+
+  const checkDamaged = (seen) => {
+    if (!seen.started) throw new Error('the web part did not start on a damaged page');
+    if (seen.reader.notices !== 1) throw new Error(seen.reader.notices + ' notices for a reader');
+    if (seen.reader.setUp) throw new Error('a reader was shown the set-up panel as well');
+    if (seen.author.notices !== 1) throw new Error(seen.author.notices + ' notices for an author');
+    if (seen.author.tone !== 'error') throw new Error('the notice is toned ' + seen.author.tone);
+    if (!seen.author.visible) throw new Error('the notice takes up no room');
+    if (!seen.author.setUp) throw new Error('an author has the notice and no way to put the text back');
+    if (!seen.author.noticeFirst) throw new Error('the notice is under the panel, not over it');
+    if (seen.kept !== '') throw new Error('the damaged text was kept: ' + JSON.stringify(seen.kept));
+    if (seen.reader.leaked || seen.author.leaked) throw new Error('the damaged text was drawn');
+    if (seen.mended.notices || seen.mendedForReader.notices) {
+      throw new Error('the notice is still there after the text was typed in again');
+    }
+    if (seen.mendedForReader.text.indexOf('Typed in again.') === -1) {
+      throw new Error('the new text is not shown: ' + JSON.stringify(seen.mendedForReader.text.slice(0, 80)));
+    }
+  };
+
+  const DAMAGED_LINK = '<a id="4::Rollback|Rollback" class="ms-missinglink" href="/sites/demo">Rollback</a>';
+
+  await step('a page with damaged text says so, and leaves an author the way back', async () => {
+    checkDamaged(await openDamaged(
+      'webPartHarness', 'markdownContent', '# Notes\n\nSee ' + DAMAGED_LINK + ' first.'
+    ));
+  });
+
+  await step('and text that only mentions the damage is left alone', async () => {
+    const seen = await page.evaluate(async () => {
+      await window.webPartHarness.startSaved(JSON.stringify({
+        contentSource: 'manual',
+        markdownContent: '# Styling\n\nThe class is ms-missinglink.'
+      }), false);
+      return document.querySelector('#host').textContent || '';
+    });
+    if (seen.indexOf('The class is ms-missinglink.') === -1) {
+      throw new Error('it shows ' + JSON.stringify(seen.slice(0, 80)));
+    }
+  });
+
   await step('and a web part that is set up shows the document, not the panel', async () => {
     const shown = await page.evaluate(async () => {
       await window.webPartHarness.start({
@@ -5449,6 +5538,12 @@ const LIBRARY_PATH = '/sites/demo/Documents';
     if (!table.sortable) {
       throw new Error('the table did not become sortable, so the enhancer never reached it');
     }
+  });
+
+  await step('damaged HTML says so too, and leaves an author the way back', async () => {
+    checkDamaged(await openDamaged(
+      'htmlHarness', 'htmlContent', '<h1>Notes</h1><p>See ' + DAMAGED_LINK + ' first.</p>'
+    ));
   });
 
   await step('and a markdown table is left in the one box it already had', async () => {

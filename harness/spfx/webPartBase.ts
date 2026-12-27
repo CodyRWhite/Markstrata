@@ -37,7 +37,7 @@
  * Requires:  coreLibrary.ts
  */
 
-import { DisplayMode } from './coreLibrary';
+import { DisplayMode, Version } from './coreLibrary';
 
 export interface IWebPartContext {
   /** Tells two web parts on one page apart. */
@@ -69,6 +69,13 @@ export interface IStartUp<TProperties> {
   properties: TProperties;
   domElement: HTMLElement;
   displayMode: DisplayMode;
+  /**
+   * What the page had saved, as the JSON it holds. Given, the web part is
+   * handed it through onAfterDeserialize and `properties` is ignored, which is
+   * how SharePoint opens a page somebody has saved. Left out, `properties` is
+   * used as it stands.
+   */
+  saved?: { json: string; dataVersion: string };
 }
 
 /**
@@ -92,6 +99,12 @@ export abstract class BaseClientSideWebPart<TProperties> {
 
   protected async onInit(): Promise<void> {
     return Promise.resolve();
+  }
+
+  /* SharePoint's own hands back what it was given. */
+  protected onAfterDeserialize(deserializedObject: unknown, dataVersion: Version): TProperties {
+    void dataVersion;
+    return deserializedObject as TProperties;
   }
 
   protected onDispose(): void {
@@ -131,7 +144,11 @@ export abstract class BaseClientSideWebPart<TProperties> {
    */
   public async hostStart(start: IStartUp<TProperties>): Promise<IStartUpOutcome> {
     this.context = start.context;
-    this.properties = start.properties;
+    /* Before onInit, because that is where SharePoint has it: a web part
+       starts with its saved settings already read. */
+    this.properties = start.saved
+      ? this.onAfterDeserialize(JSON.parse(start.saved.json), Version.parse(start.saved.dataVersion))
+      : start.properties;
     this.domElement = start.domElement;
     this.displayMode = start.displayMode;
 

@@ -146,8 +146,8 @@ test('nothing the harness adds to the base class collides with the web part', ()
      overrides on purpose, and the fields SPFx gives it. */
   const shared = [
     'render', 'onInit', 'onDispose', 'onPropertyPaneFieldChanged',
-    'getPropertyPaneConfiguration', 'context', 'properties', 'domElement',
-    'displayMode'
+    'getPropertyPaneConfiguration', 'onAfterDeserialize', 'context', 'properties',
+    'domElement', 'displayMode'
   ];
 
   const added = base.filter((name) => shared.indexOf(name) === -1);
