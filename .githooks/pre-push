@@ -4,7 +4,7 @@
 # Refuses to push this repository anywhere but Markstrata.
 #
 # .DESCRIPTION
-# The project lives at CodyRWhite/Markstrata and is private. It was forked out
+# The project lives at CodyRWhite/Markstrata and is public. It was forked out
 # of Markdown-Formatter-SPO, which is still where a Claude Code session clones
 # it from - so the session environment rewrites `origin` back to that fork
 # between turns, and a push that looked fine when the remote was checked lands
