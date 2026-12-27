@@ -132,7 +132,7 @@ function message(error: Error | undefined): string {
 // ------------------------------------------------------ starting and stopping
 
 async function start(
-  configured?: Partial<IMarkstrataHtmlWebPartProps>, editing?: boolean
+  configured?: Partial<IMarkstrataHtmlWebPartProps>, editing?: boolean, saved?: string
 ): Promise<IStartUpOutcome> {
   dispose();
   webPart = new MarkstrataHtmlWebPart();
@@ -143,7 +143,8 @@ async function start(
     context: context(),
     properties: startingProperties(configured),
     domElement: host,
-    displayMode: editing ? DisplayMode.Edit : DisplayMode.Read
+    displayMode: editing ? DisplayMode.Edit : DisplayMode.Read,
+    saved: saved === undefined ? undefined : { json: saved, dataVersion: '1.0' }
   });
 
   showStatus();
@@ -210,6 +211,9 @@ function wireButtons(): void {
 /** What a driver talks to. */
 const harness = {
   start: start,
+  /** Open a page somebody saved: the settings go in as the JSON the page holds. */
+  startSaved: (json: string, editing?: boolean): Promise<IStartUpOutcome> =>
+    start(undefined, editing, json),
   dispose: dispose,
   outcome: (): IStartUpOutcome | undefined => outcome,
   running: (): boolean => webPart !== undefined,

@@ -146,7 +146,7 @@ function message(error: Error | undefined): string {
  * has started is a different situation and cannot stand in for this one.
  */
 async function start(
-  configured?: Partial<IMarkstrataWebPartProps>, editing?: boolean
+  configured?: Partial<IMarkstrataWebPartProps>, editing?: boolean, saved?: string
 ): Promise<IStartUpOutcome> {
   dispose();
   webPart = new MarkstrataWebPart();
@@ -157,7 +157,8 @@ async function start(
     context: context(),
     properties: startingProperties(configured),
     domElement: host,
-    displayMode: editing ? DisplayMode.Edit : DisplayMode.Read
+    displayMode: editing ? DisplayMode.Edit : DisplayMode.Read,
+    saved: saved === undefined ? undefined : { json: saved, dataVersion: '1.0' }
   });
 
   showStatus();
@@ -254,6 +255,9 @@ function wireButtons(): void {
 /** What a driver talks to. Everything above, and nothing the page needs. */
 const harness = {
   start: start,
+  /** Open a page somebody saved: the settings go in as the JSON the page holds. */
+  startSaved: (json: string, editing?: boolean): Promise<IStartUpOutcome> =>
+    start(undefined, editing, json),
   dispose: dispose,
   disposeWhileStarting: disposeWhileStarting,
   disposeBeforeStarting: disposeBeforeStarting,
