@@ -8,6 +8,33 @@ is normally zero. `scripts/set-version.js` stamps it when a release is cut.
 
 Entries below 0.0.10.0 were written before the switch and are three-part.
 
+## 0.0.24.2
+
+Dependency updates only. The web part's own code is the same as in 0.0.24.1.
+
+### Security
+
+These packages ship inside the web part, and each update closes at least one
+published advisory. The advisories were found in the packages, not in
+Markstrata, and whether a document could have reached any of them here has not
+been worked out: updating was the shorter road.
+
+- DOMPurify, which cleans the HTML in a document before it is shown, goes from
+  3.4.17 to 3.5.2.
+- markdown-it goes from 15.0.2 to 15.0.3. Certain crafted documents could make
+  it take very long to draw.
+- es-toolkit, which Mermaid brings with it, goes from 1.52.0 to 1.54.0.
+
+### Other updates
+
+- The SharePoint Framework goes from 1.23.2 to 1.24.1, and PnPjs from 4.22.0 to
+  4.23.0.
+- KaTeX goes from 0.18.7 to 0.19.1, Mermaid from 12.3.0 to 12.4.0, and the
+  heading anchor and contents plugins move up a minor version each.
+- fast-uri, which the SharePoint Framework packages bring with them, goes from
+  3.1.7 to 3.1.9, which closes several advisories of its own.
+- The build uses Sass 2.3.0. The files it produces are the same as before.
+
 ## 0.0.24.1
 
 ### Why a link to a heading landed a screen too high
