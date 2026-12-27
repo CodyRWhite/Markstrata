@@ -10,8 +10,9 @@
  * is, its privacy policy, its terms of use, and what kind of thing it is.
  *
  * It was wrong for a long time and nothing said so. All three addresses pointed
- * at a private GitHub repository, which is a 404 for everybody in a tenant, and
- * the categories were empty, so the app arrived filed under nothing.
+ * at the GitHub repository, which was private then and so a 404 for everybody in
+ * a tenant, and the categories were empty, so the app arrived filed under
+ * nothing.
  *
  * The category names are not free text. The SPFx schema holds the list, so the
  * list is read from the schema in the package rather than copied here, which
@@ -59,11 +60,11 @@ test('every address shown to a tenant is a real one', () => {
     assert.ok(url, `${field} is empty`);
     assert.match(url, /^https:\/\//, `${field} is not https: ${url}`);
 
-    /* The repository is private. A link to it is a 404 for every person who
-       installs this, which is worse than no link because it looks like one. */
+    /* The site is the address to give a tenant. The repository is where the
+       code is, and is not a privacy policy or terms of use. */
     assert.ok(
       url.indexOf('github.com/CodyRWhite/Markstrata') === -1,
-      `${field} points into the private repository: ${url}`
+      `${field} points into the repository, not the site: ${url}`
     );
   });
 
@@ -108,6 +109,19 @@ test('the solution is filed under something, and something real', () => {
   }
   const unknown = categories.filter((name) => allowed.indexOf(name) === -1);
   assert.deepEqual(unknown, [], 'SPFx will not accept these category names');
+});
+
+test('the documents name the SPFx version the build uses', () => {
+  /* Both are written by hand, and both went on naming the previous version
+     after the build had moved. */
+  const version = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
+    .dependencies['@microsoft/sp-webpart-base'];
+
+  [['README.md', `badge/SPFx-${version}-`], ['CONTRIBUTING.md', `The build is SPFx ${version} `]]
+    .forEach(([file, said]) => {
+      const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
+      assert.ok(text.indexOf(said) !== -1, `${file} does not say "${said}"`);
+    });
 });
 
 test('there is still a description for both places that show one', () => {

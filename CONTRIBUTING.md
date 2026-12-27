@@ -187,9 +187,10 @@ Record what you find in the release's notes. A host nobody checked is a host
 nobody supports, whatever the manifest says - `TeamsPersonalApp` was claimed
 for four versions and never worked, because a personal app has no site behind
 it and every picker in the pane is a picker over a site.
+
 ## Where this pushes
 
-Markstrata lives at `CodyRWhite/Markstrata` and is private. It was forked out
+Markstrata lives at `CodyRWhite/Markstrata` and is public. It was forked out
 of `Markdown-Formatter-SPO`, which is still what a Claude Code session clones
 from, so that session's environment rewrites `origin` back to the fork between
 turns. There is no second remote to delete - there is one remote whose URL
@@ -276,17 +277,18 @@ written to a file, so a specimen is inert by construction and says so under
 itself.
 
 The workflow enables Pages itself through the API, so no manual setting is
-needed. Two constraints still apply: a private repository needs a paid plan for
-Pages at all, and the `github-pages` environment only accepts deployments from
-the default branch unless other branches are added under **Settings ->
-Environments** - so the site does not publish from a feature branch.
+needed. One constraint still applies: the `github-pages` environment only accepts
+deployments from the default branch unless other branches are added under
+**Settings -> Environments** - so the site does not publish from a feature
+branch.
 
-Note that a Pages site built from a private repository is still publicly
-reachable on anything below Enterprise Cloud.
+The repository is public, so keep tenant names, private host names and anything
+else that belongs to one organisation out of code, commits and issues as well as
+out of the site.
 
 ## Toolchain
 
-The build is SPFx 1.23.2 with gulp 5. The Heft migration is still open: it
+The build is SPFx 1.24.1 with gulp 5. The Heft migration is still open: it
 touches every config file for no user-visible gain, and the gulp rig builds,
 serves and packages cleanly. Three things are worth knowing:
 
@@ -298,7 +300,7 @@ serves and packages cleanly. Three things are worth knowing:
   tests and the demo. It has to stay on 5.x, because TypeScript 7 removed
   `baseUrl` and `moduleResolution: node`, which the SPFx-compatible config
   needs.
-- SPFx 1.23 resolves `url()` in a stylesheet as a module request, so KaTeX's
+- SPFx, since 1.23, resolves `url()` in a stylesheet as a module request, so KaTeX's
   bundled font references need the alias in `gulpfile.js`. Without it the
   package build fails outright.
 

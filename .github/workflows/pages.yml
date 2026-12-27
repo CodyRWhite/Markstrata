@@ -7,9 +7,7 @@ name: Docs site
 #
 # The build job enables Pages itself (`enablement: true`) rather than needing
 # Settings -> Pages set by hand: the action creates the Pages site through the
-# API with the pages: write permission below. Private repositories need a paid
-# plan for Pages, and the resulting site is publicly reachable on anything below
-# Enterprise Cloud.
+# API with the pages: write permission below.
 #
 # The github-pages environment still only allows deployments from the default
 # branch unless others are added under Settings -> Environments.
