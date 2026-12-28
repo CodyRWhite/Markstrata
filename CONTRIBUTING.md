@@ -288,21 +288,22 @@ out of the site.
 
 ## Toolchain
 
-The build is SPFx 1.24.1 with gulp 5. The Heft migration is still open: it
-touches every config file for no user-visible gain, and the gulp rig builds,
-serves and packages cleanly. Three things are worth knowing:
+The build is SPFx 1.24.1 with Heft, Microsoft's build tool for SPFx since 1.22.
+`npm run build` makes a development build, `npm run package` a clean production
+build and the `.sppkg`, and `npm run serve` opens the hosted workbench. Most of
+the setup comes from `@microsoft/spfx-web-build-rig`; the files in `config/` only
+state what differs. Three things are worth knowing:
 
-- The compiler SPFx pins is still TypeScript 4.7, which cannot parse the
-  TypeScript 5 syntax in Mermaid's transitive `@types/d3-*`. That is why
-  `src/types/mermaid.d.ts` and the `paths` entry in `tsconfig.json` exist; both
-  can be deleted once the rig's compiler is 5.x.
-- `typescript` in devDependencies is separate from that: it compiles the unit
-  tests and the demo. It has to stay on 5.x, because TypeScript 7 removed
-  `baseUrl` and `moduleResolution: node`, which the SPFx-compatible config
-  needs.
+- `typescript` in devDependencies now compiles everything: the web parts, the
+  unit tests and the demo. Heft 1.3 is tested up to TypeScript 5.8, so it stays
+  there. TypeScript 7 removed `baseUrl` and `moduleResolution: node`, which the
+  config needs.
+- `src/types/mermaid.d.ts` and the `paths` entry in `tsconfig.json` date from the
+  older compiler, which could not parse Mermaid's own types. They are still in
+  use.
 - SPFx, since 1.23, resolves `url()` in a stylesheet as a module request, so KaTeX's
-  bundled font references need the alias in `gulpfile.js`. Without it the
-  package build fails outright.
+  bundled font references need the alias in `config/webpack-patch/katex-fonts.js`.
+  Without it the package build fails outright.
 
 ## Adding a theme
 

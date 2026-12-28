@@ -155,7 +155,7 @@ For the hosted workbench:
 
 ```bash
 cp .env.example .env     # set SPFX_SERVE_TENANT_DOMAIN=yourtenant
-gulp trust-dev-cert      # first time only
+npx heft trust-dev-cert  # first time only
 npm run serve
 ```
 
