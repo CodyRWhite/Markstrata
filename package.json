@@ -4,24 +4,24 @@
   "private": true,
   "main": "lib/index.js",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.14.0"
   },
   "scripts": {
     "brand": "node scripts/build-brand.js",
-    "build": "gulp bundle",
-    "clean": "gulp clean",
+    "build": "heft build",
+    "clean": "heft clean",
     "css-contract": "node scripts/build-css-contract.js",
     "demo": "node demo/build-demo.js",
     "harness": "node harness/build.js",
     "harness:drive": "node harness/build.js && npm run site && node harness/drive.js",
     "lint": "eslint \"src/**/*.ts\" --max-warnings 0",
-    "package": "gulp clean && gulp bundle --ship && gulp package-solution --ship",
+    "package": "heft build --clean --production && heft package-solution --production",
     "screenshots": "node scripts/build-screenshots.js",
-    "serve": "gulp serve",
+    "serve": "node --env-file-if-exists=.env node_modules/@rushstack/heft/bin/heft start --clean",
     "site": "node scripts/build-site.js",
     "teams": "node scripts/build-teams-app.js",
     "test": "node scripts/run-tests.js",
-    "test:spfx": "gulp test"
+    "test:spfx": "heft test --clean"
   },
   "dependencies": {
     "@microsoft/sp-component-base": "1.24.1",
@@ -46,43 +46,36 @@
     "markdown-it-sup": "2.0.0",
     "markdown-it-table-of-contents": "1.3.0",
     "mermaid": "^12.4.0",
-    "pagedjs": "0.4.3"
+    "pagedjs": "0.4.3",
+    "tslib": "2.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "9.37.0",
     "@microsoft/eslint-config-spfx": "1.24.1",
     "@microsoft/eslint-plugin-spfx": "1.24.1",
-    "@microsoft/rush-stack-compiler-4.7": "0.1.1",
-    "@microsoft/sp-build-web": "1.24.1",
     "@microsoft/sp-module-interfaces": "1.24.1",
-    "@rushstack/eslint-config": "4.9.0",
+    "@microsoft/spfx-heft-plugins": "1.24.1",
+    "@microsoft/spfx-web-build-rig": "1.24.1",
+    "@rushstack/heft": "1.3.2",
     "@types/markdown-it": "14.2.0",
     "@types/webpack-env": "~1.18.0",
+    "@typescript-eslint/eslint-plugin": "8.56.1",
     "ajv": "8.20.0",
     "ajv-draft-04": "1.0.0",
     "ajv-formats": "3.0.1",
-    "dotenv": "^18.0.10",
     "esbuild": "^0.28.2",
-    "eslint": "8.57.0",
-    "gulp": "5.0.1",
+    "eslint": "9.37.0",
     "jsdom": "30.1.3",
-    "sass": "^2.3.0",
-    "typescript": "5.9.3"
+    "typescript": "5.8.3"
   },
   "overrides": {
-    "@microsoft/gulp-core-build-serve": {
-      "express": "4.22.1"
-    },
-    "@microsoft/gulp-core-build-webpack": {
-      "webpack": "5.105.4"
-    },
     "lodash": "4.18.1",
     "node-forge": "1.4.4",
     "qs": "6.16.3",
-    "request": {
-      "form-data": "2.5.6"
-    },
     "semver@7": "7.8.6",
     "serialize-javascript": "7.1.3",
-    "serve-static": "1.16.3"
+    "serve-static": "1.16.3",
+    "uuid": "11.1.1",
+    "websocket-driver": "0.8.3"
   }
 }
