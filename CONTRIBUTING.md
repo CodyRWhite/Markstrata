@@ -288,7 +288,7 @@ out of the site.
 
 ## Toolchain
 
-The build is SPFx 1.24.1 with Heft, Microsoft's build tool for SPFx since 1.22.
+The build is SPFx 1.24.2 with Heft, Microsoft's build tool for SPFx since 1.22.
 `npm run build` makes a development build, `npm run package` a clean production
 build and the `.sppkg`, and `npm run serve` opens the hosted workbench. Most of
 the setup comes from `@microsoft/spfx-web-build-rig`; the files in `config/` only
