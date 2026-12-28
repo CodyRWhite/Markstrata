@@ -1,10 +1,8 @@
 {
+  "extends": "./node_modules/@microsoft/spfx-web-build-rig/profiles/default/tsconfig-base.json",
   "compilerOptions": {
     "target": "es2015",
-    "module": "esnext",
-    "moduleResolution": "node",
     "lib": ["es2015", "es2016", "es2017", "dom"],
-    "outDir": "lib",
     "typeRoots": ["./node_modules/@types", "./node_modules/@microsoft"],
     "types": ["webpack-env"],
 
@@ -14,18 +12,14 @@
       "pagedjs": ["src/types/pagedjs"]
     },
 
-    "declaration": true,
-    "sourceMap": true,
-    "inlineSources": false,
-    "importHelpers": true,
-    "experimentalDecorators": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true,
-
+    // The rig turns on all of "strict". This project uses these two of it.
+    "strict": false,
     "noImplicitAny": true,
     "strictNullChecks": true,
+
+    "declarationMap": false,
+    "inlineSources": false,
+    "allowSyntheticDefaultImports": true,
     "noUnusedLocals": true,
     "noUnusedParameters": false
   },

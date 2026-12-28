@@ -1,3 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/core-build/sass.schema.json"
+  "$schema": "https://developer.microsoft.com/json-schemas/heft/v0/heft-sass-plugin.schema.json",
+  "extends": "@microsoft/spfx-web-build-rig/profiles/default/config/sass.json",
+
+  // The stylesheets are plain CSS. Sass would rewrite them on the way through,
+  // so config/typescript.json copies them as they are instead.
+  "$fileExtensions.inheritanceType": "replace",
+  "fileExtensions": [".sass", ".scss"]
 }

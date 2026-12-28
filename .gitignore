@@ -1,6 +1,8 @@
 # Build output
 dist/
 lib/
+lib-commonjs/
+jest-output/
 temp/
 release/
 solution/
