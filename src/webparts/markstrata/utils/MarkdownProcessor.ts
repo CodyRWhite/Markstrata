@@ -284,9 +284,10 @@ export class MarkdownProcessor {
 
   private addPlugins(): void {
     // markdown-it 15 removed `utils.assign`, which markdown-it-multimd-table
-    // still calls. It only ever delegated to Object.assign.
+    // still calls. It only ever delegated to Object.assign. Since 15.2 the
+    // object cannot be added to, so this instance gets a copy that has it.
     if (!this.markdownIt.utils.assign) {
-      this.markdownIt.utils.assign = Object.assign;
+      this.markdownIt.utils = Object.assign({}, this.markdownIt.utils, { assign: Object.assign });
     }
 
     // A plugin that throws must not take the whole render with it, but it must
