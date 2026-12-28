@@ -18,6 +18,11 @@
  *
  *   PLAYWRIGHT_CHROMIUM=/path/to/chrome node harness/drive.js   uses that browser.
  *
+ *   It runs in two halves, side by side, each in a browser of its own. One half
+ *   alone, printing as it goes:
+ *     node harness/drive.js --half renderers    the renderer classes and the site
+ *     node harness/drive.js --half webparts     the two web parts themselves
+ *
  * .NOTES
  * Since:     0.0.6
  * Ships in:  nothing - it builds or drives what ships
@@ -26,6 +31,61 @@
 
 const fs = require('fs');
 const path = require('path');
+const { spawn } = require('child_process');
+
+/*
+ * The three sections below, and which half each is in.
+ *
+ * Halves because each section opens a page of its own and takes nothing from
+ * the one before it, and these two come out about as long as each other. Both
+ * read harness/dist and site/ and neither writes there, except for the
+ * screenshots, which the first half alone takes.
+ */
+const HALVES = {
+  renderers: ['Driving the web part:'],
+  webparts: ['Driving the web part itself:', 'Driving the HTML web part:']
+};
+const halfArg = process.argv.indexOf('--half');
+const half = halfArg === -1 ? null : process.argv[halfArg + 1];
+if (halfArg !== -1 && !HALVES[half]) {
+  console.error('--half takes one of: ' + Object.keys(HALVES).join(', '));
+  process.exit(2);
+}
+
+/*
+ * Both halves, each as this script run again.
+ *
+ * What a half prints is kept until it is done, so the log reads in order, and
+ * a half counts as passed only if it exits with 0 and got as far as saying so:
+ * one that stopped early must not look like one with nothing to report.
+ */
+function driveBoth() {
+  const runs = Object.keys(HALVES).map((name) => new Promise((resolve) => {
+    const child = spawn(process.execPath, [__filename, '--half', name],
+      { stdio: ['ignore', 'pipe', 'pipe'] });
+    const said = [];
+    child.stdout.on('data', (chunk) => said.push(chunk));
+    child.stderr.on('data', (chunk) => said.push(chunk));
+    child.on('error', (error) => said.push(Buffer.from(String(error))));
+    child.on('close', (code) => {
+      const text = Buffer.concat(said).toString('utf8');
+      resolve({
+        name: name,
+        text: text,
+        steps: (text.match(/^  (ok  |FAIL) /gm) || []).length,
+        passed: code === 0 && text.indexOf('No failures and no page errors.') !== -1
+      });
+    });
+  }));
+
+  return Promise.all(runs).then((done) => {
+    done.forEach((run) => console.log(run.text));
+    const failed = done.filter((run) => !run.passed).map((run) => run.name);
+    console.log(done.reduce((sum, run) => sum + run.steps, 0) + ' steps. '
+      + (failed.length ? 'Failed: ' + failed.join(', ') : 'Both halves passed.'));
+    process.exit(failed.length ? 1 : 0);
+  });
+}
 
 let chromium;
 try {
@@ -63,7 +123,9 @@ const htmlWebPartUrl = 'file://' + path.join(HARNESS_DIST, 'htmlwebpart.html');
 /* The library harness/spfx/sharePoint.ts stands up, as a path. */
 const LIBRARY_PATH = '/sites/demo/Documents';
 
-(async () => {
+if (!half) {
+  driveBoth();
+} else (async () => {
   // PLAYWRIGHT_CHROMIUM lets a preinstalled browser be used instead.
   const browser = await chromium.launch(
     process.env.PLAYWRIGHT_CHROMIUM ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM } : {}
@@ -162,7 +224,16 @@ const LIBRARY_PATH = '/sites/demo/Documents';
   await page.goto(pageUrl, { waitUntil: 'load' });
   await page.waitForTimeout(2000);
 
+  /* Every step belongs to the section announced last, and runs if this half
+     has that section. */
+  let running = false;
+  const section = (title) => {
+    running = HALVES[half].indexOf(title) !== -1;
+    if (running) { console.log('\n' + title); }
+  };
+
   const step = async (name, check) => {
+    if (!running) { return; }
     try {
       await check();
       console.log('  ok   ' + name);
@@ -172,7 +243,7 @@ const LIBRARY_PATH = '/sites/demo/Documents';
     }
   };
 
-  console.log('Driving the web part:');
+  section('Driving the web part:');
 
   await step('toolbar rendered', async () => {
     await page.waitForSelector('.strata-toolbar .strata-btn', { timeout: 5000 });
@@ -1866,7 +1937,7 @@ const LIBRARY_PATH = '/sites/demo/Documents';
     if (state.luminance > 128) { throw new Error('dark mode but the root is light: ' + state.background); }
   });
 
-  await page.screenshot({ path: path.join(HARNESS_DIST, 'harness-view-obsidian-dark.png'), fullPage: false });
+  if (running) await page.screenshot({ path: path.join(HARNESS_DIST, 'harness-view-obsidian-dark.png'), fullPage: false });
 
   /*
    * Auto sizes the sidebar to its longest entry; a fixed width is whatever it
@@ -2006,7 +2077,7 @@ const LIBRARY_PATH = '/sites/demo/Documents';
     if (callouts !== 1) throw new Error('preview callouts: ' + callouts);
   });
 
-  await page.screenshot({ path: path.join(HARNESS_DIST, 'harness-edit-split.png'), fullPage: false });
+  if (running) await page.screenshot({ path: path.join(HARNESS_DIST, 'harness-edit-split.png'), fullPage: false });
 
   /*
    * A document long enough that both halves have somewhere to scroll to, so
@@ -2608,7 +2679,7 @@ const LIBRARY_PATH = '/sites/demo/Documents';
     if (mode !== 'scroll') throw new Error('diagram box reports ' + mode);
   });
 
-  await page.screenshot({ path: path.join(HARNESS_DIST, 'harness-narrow.png'), fullPage: false });
+  if (running) await page.screenshot({ path: path.join(HARNESS_DIST, 'harness-narrow.png'), fullPage: false });
 
   /*
    * A short document leaves the page canvas showing under the web part, which
@@ -2692,7 +2763,7 @@ const LIBRARY_PATH = '/sites/demo/Documents';
    * because the disposal assumed everything had been built. The second is the
    * one the tenant showed.
    */
-  console.log('\nDriving the web part itself:');
+  section('Driving the web part itself:');
 
   await step('the web part starts, and says so rather than failing', async () => {
     await page.goto(webPartUrl, { waitUntil: 'load' });
@@ -4895,7 +4966,7 @@ const LIBRARY_PATH = '/sites/demo/Documents';
    * nothing else uses, so a leak out of the document is a measurable thing
    * rather than an inspection.
    */
-  console.log('\nDriving the HTML web part:');
+  section('Driving the HTML web part:');
 
   /* The values the fixtures use, so a match below is a match and not a
      coincidence. notes.html says `body { background: #fff8e1 }`, shared.css

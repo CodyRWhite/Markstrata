@@ -38,11 +38,21 @@ function run(script, args) {
 fs.rmSync(siteDir, { recursive: true, force: true });
 fs.mkdirSync(siteDir, { recursive: true });
 
+/*
+ * The markdown pipeline, compiled once for every page below.
+ *
+ * Each page used to compile it for itself, which was most of the time the site
+ * took: the same source, fourteen times over. Nothing changes the source while
+ * this runs, so the pages can share one build of it. It is still emptied and
+ * compiled afresh here, for the reason compileProcessor gives.
+ */
+run('demo/build-demo.js', ['--compile-only']);
+
 PAGES.forEach((page) => {
   const outDir = page.folder ? path.join(siteDir, page.folder) : siteDir;
   console.log(`\nBuilding /${page.folder ? `${page.folder}/` : ''} ...`);
   if (page.source) {
-    run('demo/build-demo.js', [page.source, '--out', outDir, '--page', page.id]);
+    run('demo/build-demo.js', [page.source, '--out', outDir, '--page', page.id, '--compiled']);
   } else if (page.builder === 'html') {
     /* The HTML web part, which is a different entry point rather than the same
        harness with different settings. */

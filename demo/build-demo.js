@@ -33,6 +33,11 @@ const specimens = require('../scripts/specimens');
 /*
  * Usage:
  *   node demo/build-demo.js [markdown file] [--out <directory>]
+ *   node demo/build-demo.js --compile-only
+ *   node demo/build-demo.js [markdown file] --compiled
+ *
+ * The last two are for scripts/build-site.js, which draws a dozen pages from
+ * one source tree: it compiles the pipeline once and then says so.
  */
 const args = process.argv.slice(2);
 const outArg = args.indexOf('--out');
@@ -196,7 +201,12 @@ function copyAssets() {
 }
 
 async function build() {
-  compileProcessor();
+  if (args.indexOf('--compiled') === -1) {
+    compileProcessor();
+  }
+  if (args.indexOf('--compile-only') !== -1) {
+    return;
+  }
 
   /* The pipeline sanitises its own output when raw HTML is allowed, and
      DOMPurify needs a DOM to do it. Node has none, so jsdom stands one up
