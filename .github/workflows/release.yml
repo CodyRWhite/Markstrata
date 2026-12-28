@@ -50,7 +50,14 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '22'
-          cache: npm
+
+      # Read only. The docs site workflow saves it, on main; see pages.yml.
+      - name: Fetch npm's downloads
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-${{ runner.os }}-
 
       - name: Work out the version
         id: version

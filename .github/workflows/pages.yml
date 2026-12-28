@@ -31,6 +31,7 @@ on:
       - 'teams/**'
       - '.github/workflows/ci.yml'
       - '.github/workflows/release.yml'
+      - '.github/workflows/retag.yml'
       - '.github/workflows/retire.yml'
   workflow_dispatch:
 
@@ -57,7 +58,15 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '22'
-          cache: npm
+
+      # The one place npm's downloads are saved. This runs on main only, and a
+      # cache saved on main can be read from every branch, so nothing else has
+      # to keep a copy: each pull request used to store 220 MB of its own.
+      - name: Keep npm's downloads
+        uses: actions/cache@v6
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
       - name: Install dependencies
         run: npm ci
