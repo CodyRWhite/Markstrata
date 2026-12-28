@@ -27,8 +27,55 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # A merge puts on main exactly what the pull request was tested as, whenever
+  # the branch already held everything main did. Testing it a second time can
+  # only give the same answer, so that is looked up instead of run again.
+  #
+  # It says yes only when all of this holds: the push is a two-parent merge,
+  # main as it was is part of the merged branch, the merge changed nothing over
+  # that branch, and CI passed on a pull request for that very commit. Anything
+  # else, a failed lookup included, runs the tests: the jobs below ask whether
+  # this said yes, not whether it worked.
+  already-green:
+    name: Already tested on the pull request?
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      green: ${{ steps.look.outputs.green }}
+
+    steps:
+      # The history without the files: enough to compare commits.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Compare the merge with the pull request
+        id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          say() { echo "$2"; echo "green=$1" >> "$GITHUB_OUTPUT"; exit 0; }
+
+          read -r _ base head extra <<< "$(git rev-list --parents -n 1 HEAD)"
+          [ -n "$head" ] && [ -z "$extra" ] || say false "Not a merge of one branch: testing."
+          git merge-base --is-ancestor "$base" "$head" || say false "The branch was behind main: testing."
+          [ "$(git rev-parse 'HEAD^{tree}')" = "$(git rev-parse "$head^{tree}")" ] \
+            || say false "The merge differs from the branch: testing."
+
+          passed=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" \
+            -f head_sha="$head" -f event=pull_request -f status=success --jq .total_count)
+          [ "$passed" -gt 0 ] || say false "No passed run for $head: testing."
+          say true "$head passed as a pull request and is what main now holds."
+
   build:
     name: Lint, test and package
+    needs: already-green
+    if: ${{ !cancelled() && needs.already-green.outputs.green != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -68,6 +115,8 @@ jobs:
 
   browser:
     name: Drive the web part in a browser
+    needs: already-green
+    if: ${{ !cancelled() && needs.already-green.outputs.green != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
