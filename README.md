@@ -9,7 +9,7 @@
 
 [![CI](https://github.com/CodyRWhite/Markstrata/actions/workflows/ci.yml/badge.svg)](https://github.com/CodyRWhite/Markstrata/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/CodyRWhite/Markstrata?include_prereleases&label=release)](https://github.com/CodyRWhite/Markstrata/releases/latest)
-[![SPFx](https://img.shields.io/badge/SPFx-1.24.1-0078d4)](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/sharepoint-framework-overview)
+[![SPFx](https://img.shields.io/badge/SPFx-1.24.2-0078d4)](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/sharepoint-framework-overview)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](./LICENSE)
 [![Live demo](https://img.shields.io/badge/demo-live-36a7ca)](https://markstrata.com/demo/)
 [![Buy me a coffee](https://img.shields.io/badge/buy%20me%20a%20coffee-ffdd00?logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/codyrwhite)
