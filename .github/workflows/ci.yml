@@ -147,10 +147,16 @@ jobs:
         run: npm ci
 
       # Playwright is not a dependency of the project: only this job needs it.
+      # The version is named, because each one brings a browser of its own and
+      # the newest of the day could fail a pull request that changed nothing.
+      # Raise it by hand, in a pull request, where a difference shows.
+      #
+      # Only the headless browser, which is the one the harness starts, and none
+      # of the system packages: the runner already has what it needs.
       - name: Install Playwright
         run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          npm install --no-save playwright@1.66.1
+          npx playwright install --only-shell chromium
 
       # SPFx has no local workbench any more, so this runs the renderer classes
       # in a real browser instead: toolbar, contents, copy, theme switching,
