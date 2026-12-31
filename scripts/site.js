@@ -91,7 +91,7 @@ const PAGES = [
      * demo's: a page about the HTML web part that was not the HTML web part
      * would be a drawing of one.
      */
-    id: 'html', folder: 'html', label: 'HTML', title: 'The HTML web part - Markstrata',
+    id: 'html', folder: 'html', label: 'HTML', title: 'The HTML Web Part - Markstrata',
     section: 'evaluate', builder: 'html',
     description: 'The HTML web part running in your browser: three render modes, a stylesheet shared from one file, and the split editor with the HTML and the CSS as two tabs.'
   },
@@ -151,7 +151,7 @@ const PAGES = [
     description: 'Every piece of markdown Markstrata renders, with what you write beside what it turns into.'
   },
   {
-    id: 'linking', folder: 'linking', label: 'Linking', title: 'Linking documents - Markstrata',
+    id: 'linking', folder: 'linking', label: 'Linking', title: 'Linking Documents - Markstrata',
     section: 'use',
     source: 'docs/site/linking.md',
     /* The one page that has to show a wiki link working rather than describe
@@ -161,20 +161,20 @@ const PAGES = [
     description: 'Wiki links, what a bare [[Page]] finds, opening a linked document in the page, the trail back out, and ?strataDoc on the address.'
   },
   {
-    id: 'reading', folder: 'reading', label: 'Reading', title: 'Reading a document - Markstrata',
+    id: 'reading', folder: 'reading', label: 'Reading', title: 'Reading a Document - Markstrata',
     section: 'use',
     source: 'docs/site/reading.md',
     description: 'What a reader gets around the document: the toolbar, the contents sidebar in a long document, and the way back to the top.'
   },
   {
-    id: 'editing', folder: 'editing', label: 'Editing', title: 'Editing in the page - Markstrata',
+    id: 'editing', folder: 'editing', label: 'Editing', title: 'Editing in the Page - Markstrata',
     section: 'use',
     source: 'docs/site/editing.md',
     description: 'What changes when the SharePoint page goes into edit mode: the split editor, the live preview, and saving back to the library.'
   },
   {
-    id: 'site-builder', folder: 'site-builder', label: 'Site builder',
-    title: 'Publishing a library as a site - Markstrata',
+    id: 'site-builder', folder: 'site-builder', label: 'Site Builder',
+    title: 'Publishing a Library as a Site - Markstrata',
     section: 'use',
     source: 'docs/site/site-builder.md',
     description: 'MarkstrataSiteBuilder, the companion PowerShell module that publishes a folder of markdown as a browsable SharePoint site: one renderer page, generated indexes and a menu built from the folders.'
@@ -193,7 +193,7 @@ const PAGES = [
     description: 'What the web part reads, what it never sends, and what this site counts.'
   },
   {
-    id: 'terms', folder: 'terms', label: 'Terms of use', title: 'Terms of use - Markstrata',
+    id: 'terms', folder: 'terms', label: 'Terms of Use', title: 'Terms of Use - Markstrata',
     source: 'docs/site/terms.md', hidden: true,
     description: 'MIT licensed, provided as is, and not a Microsoft product.'
   }
@@ -299,12 +299,12 @@ function footer(currentId) {
   <p>
     <a href="${REPO}">GitHub</a> ·
     <a href="${REPO}/releases/latest">Releases</a> ·
-    <a href="${REPO}/blob/main/LICENSE">MIT licence</a> ·
-    <a href="${linkTo(currentId, 'support')}">Support this project</a>
+    <a href="${REPO}/blob/main/LICENSE">MIT Licence</a> ·
+    <a href="${linkTo(currentId, 'support')}">Support This Project</a>
   </p>
   <p>
     <a href="${linkTo(currentId, 'privacy')}">Privacy</a> ·
-    <a href="${linkTo(currentId, 'terms')}">Terms of use</a>
+    <a href="${linkTo(currentId, 'terms')}">Terms of Use</a>
   </p>
 </footer>`;
 }
