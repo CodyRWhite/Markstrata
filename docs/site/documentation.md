@@ -75,8 +75,9 @@ it a class:
 
 `{.left}`, `{.center}` and `{.right}` all work.
 
-**Click a picture or diagram to see it full size** opens a picture over the
-page, and covers diagrams too.
+**Click a picture, diagram or code block to see it full size** opens a picture
+over the page, and covers diagrams and code blocks too. A code block only offers
+it when there is more to see than it is showing.
 [What that looks like](../reading/#pictures-and-diagrams).
 
 ### The page
@@ -108,6 +109,9 @@ export function resolveMode(mode: ColorMode): ResolvedMode {
   scroll sideways.
 - **Code text size** sets code independently of body text, so a dense block can
   come down a notch without shrinking the prose around it.
+- **Block height** caps how tall a code block is and scrolls inside it: *As tall
+  as the code*, which is the default, *Short, about ten lines* or *Medium, about
+  twenty-five lines*. [More about block height](../syntax/#block-height).
 
 Any block can override the page on its own fence, and can call out the lines
 that matter, which is the convention Docusaurus and VitePress use:
@@ -116,6 +120,7 @@ that matter, which is the convention Docusaurus and VitePress use:
 |---|---|
 | `wrap` / `nowrap` | Soft wrap, or horizontal scroll |
 | `numbers` / `nonumbers` | Line numbers on or off for this block |
+| `short` / `medium` / `full` | Cap the height of this block, or leave it as tall as its code |
 | `title="name.ts"` | Filename in the header |
 | `{2,4-6}` | Call out those lines and fade the rest |
 
@@ -152,14 +157,6 @@ axis rather than wrapping:
 **Math (KaTeX)** typesets `$inline$` and `$$display$$` maths. The
 [syntax page](../syntax/#diagrams-and-maths) lists every form it accepts.
 
-**Tags** shows `#recipe` and a nested `#work/urgent` as tags rather than as
-words with a hash in front, the way a note written in Obsidian writes them. It
-is off by default. A tag holds letters, digits, `_`, `-` and `/`, has to contain
-at least one character that is not a digit, and cannot be joined onto the end of
-a word, so `C#` and `#1984` are not tags. They are styled and nothing more: this
-web part cannot see the other documents in a library, so a tag that looked like
-a link would go nowhere.
-
 **Allow raw HTML in markdown** is off by default and is covered under
 [Security](#security) below.
 
@@ -191,9 +188,17 @@ are not there** checks them against the library. **Open a linked document here**
 makes a link to another `.md` open in the web part rather than handing the
 reader the file.
 
-All three are the subject of [linking documents](../linking/), along with the
+Those three are the subject of [linking documents](../linking/), along with the
 `?strataDoc=` parameter that lets a SharePoint navigation menu point at any
 document in the library.
+
+**Tags** shows `#recipe` and a nested `#work/urgent` as tags rather than as
+words with a hash in front, the way a note written in Obsidian writes them. It
+is off by default. A tag holds letters, digits, `_`, `-` and `/`, has to contain
+at least one character that is not a digit, and cannot be joined onto the end of
+a word, so `C#` and `#1984` are not tags. They are styled and nothing more: this
+web part cannot see the other documents in a library, so a tag that looked like
+a link would go nowhere.
 
 ## Chrome
 
@@ -203,6 +208,10 @@ document in the library.
 and whether readers see it or only somebody editing the page does. **Show export
 button**, **Show share button**, **Show reading time** and **Back to top button**
 decide what is in it and what floats above the page.
+
+**Show the document trail** decides when the breadcrumbs above a document are
+drawn: *Once a reader has followed a link*, which is the default, *On every page*
+or *Never*. [How the trail works](../linking/#the-trail-back-out).
 
 **Keep the toolbar in view** sticks the toolbar to the top while the document
 scrolls under it. It rests below the page's own bars rather than behind them,

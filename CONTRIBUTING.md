@@ -134,8 +134,8 @@ never loads.
    part's element. It should say `teams-desktop`, `teams-web` or similar. This
    is the diagnostic the web part writes for exactly this purpose; a page in
    SharePoint says `sharepoint`.
-5. With the colour mode set to **Follow the page**, switch Teams between light
-   and dark. Whether SPFx passes a Teams theme change through to the web part
+5. With the colour mode set to **Match SharePoint page**, switch Teams
+   between light and dark. Whether SPFx passes a Teams theme change through to the web part
    is the open question - record what happens rather than assuming either way.
 6. Try the export button. It lays the document out as pages and then opens the
    browser's print dialog, and in the Teams desktop client printing an embedded

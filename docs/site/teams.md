@@ -101,7 +101,7 @@ something slightly different once the host is Teams rather than a page.
 
 | Setting | In a tab |
 |---|---|
-| **Colour mode** | *Follow the page* takes the theme the host hands the web part. If a tab has to look the same whatever the client is set to, set it to light or dark outright. |
+| **Colour mode** | *Match SharePoint page* takes the theme the host hands the web part. If a tab has to look the same whatever the client is set to, set it to light or dark outright. |
 | **Content width** | A tab is the whole frame rather than a column of a page, so *Full width* is wider here than it ever is on a page. *Comfortable* still reads better for prose. |
 | **Fill the available height** | Worth turning on. A tab is a frame with nothing under it, so a short document that stops halfway down leaves the frame showing. |
 | **Show toolbar** | *Only while editing the page* means the toolbar never appears: there is no page being edited. Use *Always* in a tab. |

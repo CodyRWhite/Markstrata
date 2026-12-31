@@ -284,8 +284,8 @@ them turns a table into a mess.
 
 ## Pictures and diagrams
 
-**Click a picture or diagram to see it full size** opens the picture over the
-page. It is worth having because documentation is mostly screenshots and a
+**Click a picture, diagram or code block to see it full size** opens the picture
+over the page. It is worth having because documentation is mostly screenshots and a
 column is narrower than a screen. Escape closes it, or a click anywhere outside
 it. A picture that is already a link is left alone: it does something when
 clicked.
@@ -311,7 +311,8 @@ something every reader has.
 A diagram is drawn rather than photographed, so it is already as sharp as the
 screen allows at full width and opens without this.
 
-The same setting covers diagrams, which are the likeliest thing on a page to be
+The same setting covers code blocks, which have
+[their own rules for when they offer it](../syntax/#full-size), and diagrams, which are the likeliest thing on a page to be
 too small to read. A diagram opens as a drawing rather than as a picture of one,
 so it is as sharp at full width as it was in the column, and it is given a
 background of its own: a light-theme diagram is drawn in dark ink and would
