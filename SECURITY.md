@@ -15,8 +15,8 @@ release. Releases so far are marked as pre-releases. Older releases get no fixes
 The web part renders files that everybody with write access to a library can change, for readers who may be other
 people. These are the things it sets out to hold:
 
-- **Raw HTML in Markdown is escaped** unless **Allow raw HTML** is on. With it on, the page is sanitised with DOMPurify:
-  no `<script>`, no `on*` handlers, no `javascript:` addresses, and `<iframe>` only from a fixed list of embed hosts.
+- **Raw HTML in Markdown is escaped** unless **Allow raw HTML in markdown** is on. With it on, the page is sanitised with
+  DOMPurify: no `<script>`, no `on*` handlers, no `javascript:` addresses, and `<iframe>` only from a fixed list of embed hosts.
 - **HTML documents are sanitised** in every mode, except in a frame where scripts were turned on.
 - **Scripts run only in a sandboxed frame,** and only when that setting is on. The frame can't see the page around it.
 - **Diagram text can't become markup.** Mermaid runs with `securityLevel: 'strict'` and HTML labels off.
