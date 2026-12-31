@@ -436,8 +436,8 @@ paused for anybody editing the page. The editor says so above the panes.
 The HTML web part leaves out everything that's markdown syntax rather than a
 rendered document: syntax highlighting, the code block header and line numbers,
 Mermaid diagrams, KaTeX maths, wiki links, tags, heading anchors as a setting,
-and **Allow raw HTML**. The last one would be a switch allowing the web part to
-do its job.
+and **Allow raw HTML in markdown**. The last one would be a switch allowing the
+web part to do its job.
 
 There's no **Fill the available height** toggle either. Height is one setting
 with three answers here, so two controls can't disagree about the same thing.
