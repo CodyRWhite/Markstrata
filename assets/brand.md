@@ -1,22 +1,24 @@
-# Brand assets
+# Brand Assets
 
 `markstrata-brand-v1/` is the delivered brand system and the master for
-everything visual. **Do not edit anything inside it**, and read
+everything visual. **Do not edit anything inside it.**
+
+Read
 [`markstrata-brand-v1/BRAND-GUIDE.md`](./markstrata-brand-v1/BRAND-GUIDE.md)
-before using any of it: it covers the palette, the minimum sizes, the clear
+before using any of it. It covers the palette, the minimum sizes, the clear
 space rule, which icon is drawn for which size band, and the type licensing.
 
-Everything else in this folder is produced by `npm run brand`, which copies the
-right file out of the package into each place the build expects and renders the
-two composites that are made from brand artwork rather than shipped with it.
-Nothing here should be edited by hand; the next build overwrites it.
+`npm run brand` produces everything else in this folder. It copies the right
+file out of the package into each place the build expects, and renders the two
+composites that are made from brand artwork rather than shipped with it. Do
+**not** edit anything here by hand, because the next build overwrites it.
 
 ```
 npm install --no-save playwright && npx playwright install chromium
 npm run brand
 ```
 
-## Copied out of the package
+## Copied Out of the Package
 
 | File | Comes from | Used by |
 |---|---|---|
@@ -31,11 +33,11 @@ npm run brand
 | `../sharepoint/assets/icon.png` | `export/markstrata-icon-96.png` | The app catalog tile, which SharePoint validates at exactly 96×96 |
 
 The web part manifest's `iconImageUrl` is also written from the package's own
-`export/spfx-iconImageUrl.txt`. It is an SVG data URI at 690 characters, which
-matters because it travels inside the manifest into every page that loads the
-web part.
+`export/spfx-iconImageUrl.txt`. It's an SVG data URI at 690 characters. The
+size matters because it travels inside the manifest into every page that loads
+the web part.
 
-## Rendered here
+## Rendered Here
 
 | File | What it is |
 |---|---|
@@ -45,5 +47,5 @@ web part.
 | `webpart-preview.jpg` | The same markdown scene at 195x110, for the full-page app picker, whose preview panel is landscape rather than 4:3 |
 | `webpart-preview-html.jpg` | And the HTML one, for the same panel |
 
-All four are JPEGs because they are photographic; the same image as a
-PNG is six times the size.
+All four are JPEGs because they're photographic; the same image as a PNG is six
+times the size.

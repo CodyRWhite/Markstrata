@@ -1,11 +1,13 @@
 # Themes
 
-Every colour, font and shape in this web part comes from a CSS custom property
-declared in `src/webparts/markstrata/styles/base.css` and given a value
-by a theme file in `styles/themes/`. Nothing in the structural stylesheets
-hard-codes a colour, which is why "GitHub / Obsidian / VS Code" is a data change
-rather than three forks of the same CSS, and why adding a fourth theme is one
-file plus one dropdown entry.
+A new theme is one file plus one dropdown entry. That works because every
+colour, font and shape in this web part comes from a CSS custom property,
+declared in `src/webparts/markstrata/styles/base.css` and given a value by a
+theme file in `styles/themes/`.
+
+Nothing in the structural stylesheets hard-codes a colour. So "GitHub /
+Obsidian / VS Code" is a data change rather than three forks of the same CSS,
+and so is a fourth theme.
 
 The root element carries the selection as attributes:
 
@@ -19,9 +21,9 @@ The root element carries the selection as attributes:
      data-strata-code-size="small|normal|large">
 ```
 
-## The token contract
+## The Token Contract
 
-### Surfaces and text
+### Surfaces and Text
 
 | Token | Used for |
 |-------|----------|
@@ -35,7 +37,7 @@ The root element carries the selection as attributes:
 | `--strata-link` / `--strata-link-hover` | Anchors |
 | `--strata-on-accent` | Text on a filled accent surface (the Save button) |
 
-### Accent palette
+### Accent Palette
 
 Nine hues, each stored as an `R, G, B` triple so a rule can use both the solid
 colour and a tint of it:
@@ -47,8 +49,8 @@ colour and a tint of it:
 ```
 
 `blue`, `cyan`, `green`, `yellow`, `orange`, `red`, `purple`, `pink`, `gray`.
-Callouts pick one of these through `--strata-callout-rgb`, which is the same
-technique Obsidian uses for its own callouts.
+Callouts pick one of these through `--strata-callout-rgb`, the same technique
+Obsidian uses for its own callouts.
 
 ### Typography
 
@@ -70,7 +72,7 @@ reading options are selected.
 `--strata-code-gutter-border`, `--strata-code-line-hover`, `--strata-code-inline-bg`,
 `--strata-code-inline-text`, `--strata-code-inline-border`.
 
-### Syntax tokens
+### Syntax Tokens
 
 `syntax.css` maps highlight.js classes onto these, following highlight.js' own
 grouping so language coverage matches what the library emits:
@@ -92,7 +94,7 @@ grouping so language coverage matches what the library emits:
 | `--strata-syn-section`, `--strata-syn-bullet`, `--strata-syn-link` | markdown structures |
 | `--strata-syn-addition` / `-bg`, `--strata-syn-deletion` / `-bg` | diff lines |
 
-### Callout shape
+### Callout Shape
 
 `--strata-callout-bg-alpha`, `--strata-callout-title-bg-alpha`,
 `--strata-callout-border-width`, `--strata-callout-accent-width`,
@@ -103,7 +105,7 @@ A GitHub alert is `bg-alpha: 0` + `accent-width: 4px` + `radius: 0`; an Obsidian
 callout is `bg-alpha: .1` + `title-bg-alpha: .1` + `radius: 8px`; a VS Code
 notice is a tint plus a 3px bar. Same markup, three looks.
 
-## Where the colours come from
+## Where the Colours Come From
 
 | Theme | Light | Dark |
 |-------|-------|------|
@@ -112,13 +114,13 @@ notice is a tint plus a 3px bar. Same markup, three looks.
 | VS Code | Light Modern: `#ffffff` / `#3b3b3b` / `#e5e5e5`, link `#005fb8`, code `#f5f5f5`, Light+ tokens | Dark Modern: `#1f1f1f` / `#cccccc` / `#3c3c3c`, link `#4daafc`, code `#181818`, Dark+ tokens |
 
 VS Code's inline code colour (`textPreformat.foreground`) is kept as-is: gold
-`#d7ba7d` in dark, red `#b5200d` in light. It is distinctive and it is what the
+`#d7ba7d` in dark, red `#b5200d` in light. It's distinctive, and it's what the
 preview actually does.
 
-## Deliberate deviations
+## Deliberate Deviations
 
 The point of this project is readability, so a few source colours are adjusted.
-All of them are documented in the theme files as well:
+The theme files document all of them as well:
 
 - **Obsidian light accents** are darkened about 15% (hue preserved). Obsidian's
   own light green `#08b94e`, cyan `#00bfbc` and yellow `#e0ac00` land near
@@ -135,7 +137,7 @@ All of them are documented in the theme files as well:
   the other two use, because SharePoint pages are read further from the screen
   than an editor pane.
 
-## Callout types and colours
+## Callout Types and Colours
 
 | Type (and aliases) | Hue |
 |--------------------|-----|
@@ -151,32 +153,35 @@ All of them are documented in the theme files as well:
 Wiki.js classes map on too: `is-info` → info, `is-warning` → warning,
 `is-danger` → danger, `is-success` → success.
 
-## Adding a theme
+## Adding a Theme
 
-1. Copy `styles/themes/github.css` to `styles/themes/mytheme.css` and replace
-   `github` with `mytheme` in the three selectors. Fill in the values; every
-   token the other themes set has to be set here too, since there is no fallback
-   palette by design (a missing colour should be obvious, not silently grey).
-   `npm test` checks this for you: the theme files must declare an identical set
-   of tokens, each palette hue must be an `R, G, B` triple in both modes, and no
-   structural rule may hard-code a colour.
-2. Import it in `MarkstrataWebPart.ts` next to the other theme imports.
-3. Add `{ key: 'mytheme', text: 'My theme' }` to `THEME_FAMILIES` in
-   `utils/ThemeManager.ts`, and add `ThemeFamily` to the union type.
-4. Add a `mytheme-light` and `mytheme-dark` entry to `MERMAID_PALETTES` in the
-   same file so diagrams follow, and a font stack in `FONT_STACKS`.
-5. `npm run demo` and open `demo/dist/index.html` to check it against the
-   kitchen-sink document before deploying.
+1. **Copy a theme.** Copy `styles/themes/github.css` to
+   `styles/themes/mytheme.css` and replace `github` with `mytheme` in the three
+   selectors. Fill in the values. Every token the other themes set has to be
+   set here too, since there's no fallback palette by design: a missing colour
+   should be obvious, not silently grey. `npm test` checks this for you: the
+   theme files must declare an identical set of tokens, each palette hue must
+   be an `R, G, B` triple in both modes, and no structural rule may hard-code a
+   colour.
+2. **Import it** in `MarkstrataWebPart.ts` next to the other theme imports.
+3. **Offer it in the pane.** Add `{ key: 'mytheme', text: 'My theme' }` to
+   `THEME_FAMILIES` in `utils/ThemeManager.ts`, and add `ThemeFamily` to the
+   union type.
+4. **Theme the diagrams.** Add a `mytheme-light` and `mytheme-dark` entry to
+   `MERMAID_PALETTES` in the same file so diagrams follow, and a font stack in
+   `FONT_STACKS`.
+5. **Look at it.** Run `npm run demo` and open `demo/dist/index.html` to check
+   it against the kitchen-sink document before deploying.
 
-## Checking contrast
+## Checking Contrast
 
 The demo page is the fastest check: open `demo/dist/index.html`, switch through
 the six combinations, and look at the callout titles, comments in code, and the
 muted text in the footer. Those are the three places a palette usually fails.
 
-## Names and trademarks
+## Names and Trademarks
 
 GitHub, Obsidian and Visual Studio Code are trademarks of their respective
-owners. The theme names say which editor's rendering each theme reproduces;
-nothing here is affiliated with or endorsed by them, and no code from those
+owners. The theme names say which editor's rendering each theme reproduces.
+Nothing here is affiliated with or endorsed by them, and no code from those
 projects is included.
