@@ -10,8 +10,13 @@ inside the `.sppkg`, and the web part doesn't need it. Reach for it when a
 handful of pages has turned into a library somebody has to find their way
 around.
 
+The module comes from its repository and isn't in the PowerShell Gallery, so do
+**not** install it by its name.
+
 ```powershell
-Install-Module MarkstrataSiteBuilder
+Install-Module PnP.PowerShell -Scope CurrentUser
+git clone https://github.com/CodyRWhite/MarkstrataSiteBuilder.git
+Import-Module .\MarkstrataSiteBuilder\MarkstrataSiteBuilder.psd1
 Initialize-MarkstrataConfig          # asks for the site and the folder
 Connect-MarkstrataSite               # offers to create the app registration it signs in with
 Invoke-MarkstrataRefresh             # builds the whole site
