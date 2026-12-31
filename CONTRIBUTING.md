@@ -104,8 +104,8 @@ The same zip can be uploaded by hand in the Teams admin centre under **Manage
 apps**, or sideloaded into one team from **Apps** > **Manage your apps** >
 **Upload an app**, to try it without touching the whole tenant.
 
-This file said the opposite for several versions: Sync to Teams was described
-as unusable, on the reasoning that it could only publish what SPFx generated.
+For several versions this file wrongly described Sync to Teams as unusable, on
+the reasoning that it could only publish what SPFx generated.
 It publishes what the package carries. Sideloading the zip by hand still works
 and is useful for trying a build without touching the tenant, but it's no
 longer the only way in.

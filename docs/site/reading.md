@@ -175,8 +175,8 @@ built, so a page never carries two. Either of these counts:
   *Contents*, *Table of contents* or *On this page*.
 
 A hand-written list is usually a deliberate subset, naming the sections worth
-jumping to and leaving out the rest, so it's left as the author wrote it. It's
-lifted out of the text into whichever position the setting gives it, and gets
+jumping to and leaving out the rest, so its entries stay as the author wrote
+them. The list is lifted out of the text into whichever position the setting gives it, and gets
 the same indentation, smooth scrolling and reading-position tracking a
 generated one gets.
 

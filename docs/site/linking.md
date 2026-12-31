@@ -242,9 +242,10 @@ Two things it needs:
   web part has no library behind it to find the document in.
 
 > [!NOTE] The address is written by whoever wrote the link
-> That means it's **not** trusted. Only a markdown file is accepted. The path
-> is then handed to SharePoint and fetched with the reader's own session, so
-> SharePoint decides what they may read.
+> That means it's **not** trusted. Only a markdown file is accepted, because a
+> renderer isn't the place to point at arbitrary files. The path is then handed
+> to SharePoint and fetched with the reader's own session, so SharePoint decides
+> what they may read.
 
 Writing that menu by hand is fine for a handful of documents and tedious for a
 library. [MarkstrataSiteBuilder](../site-builder/) generates it, along with the
