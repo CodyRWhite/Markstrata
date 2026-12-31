@@ -1,9 +1,9 @@
 # Syntax
 
-Everything Markstrata renders, with the markdown you write beside what it turns
-into. The page is built through the web part's own pipeline, so each example
-below is rendered by the same code a SharePoint page runs: if something here
-stops working, this page stops showing it.
+Here's everything Markstrata renders, with the markdown you write beside what
+it turns into. The page is built through the web part's own pipeline, so each
+example below is rendered by the same code a SharePoint page runs. If something
+here stops working, this page stops showing it.
 
 Where a feature is off by default, or belongs to a setting, the setting is
 named. The [settings page](../docs/) covers the settings themselves, and
@@ -29,8 +29,10 @@ at another.
 
 Punctuation is left exactly as it is written. A double hyphen stays a double
 hyphen and a straight quote stays straight, so `--force` in a sentence is still
-something a reader can copy and run. A bare address like https://example.com is
-turned into a link without being written as one.
+something a reader can copy and run.
+
+A bare address like https://example.com is turned into a link without being
+written as one.
 
 An abbreviation is declared once and explains itself wherever it appears:
 
@@ -38,7 +40,7 @@ An abbreviation is declared once and explains itself wherever it appears:
 *[HTML]: HyperText Markup Language
 ```
 
-## Headings and links
+## Headings and Links
 
 ```markdown
 ## A heading
@@ -47,20 +49,22 @@ An abbreviation is declared once and explains itself wherever it appears:
 [a heading on this page](#text)
 ```
 
-Headings get the same id GitHub gives them - lower case, punctuation dropped,
-spaces to hyphens, so `## Step 1: Install` is `#step-1-install` - which means a
-link written against the page on GitHub lands here too. A heading also answers
-to the id it was given before this web part moved to GitHub's rule, so an
-anchor written against an older version still lands. With
-**Heading link anchors** on there is a `#` beside each heading to copy. A link to another site opens in a new tab.
+Headings get the same id GitHub gives them: lower case, punctuation dropped,
+spaces to hyphens. So `## Step 1: Install` is `#step-1-install`, and a link
+written against the page on GitHub lands here too. A heading also answers to
+the id it was given before this web part moved to GitHub's rule, so an anchor
+written against an older version still lands.
 
-An address written on its own becomes a link, including one that starts
-`www.` with no scheme in front of it. A bare file name does not: `notes.md` in
-a sentence is a file name, not an address.
+With **Heading link anchors** on there's a `#` beside each heading to copy. A
+link to another site opens in a new tab.
 
-### Wiki links
+An address written on its own becomes a link, including one that starts `www.`
+with no scheme in front of it. A bare file name doesn't: `notes.md` in a
+sentence is a file name, not an address.
 
-Off by default, under **Wiki links**.
+### Wiki Links
+
+These are off by default, under **Wiki links**.
 
 | Write | Links to |
 |---|---|
@@ -71,8 +75,9 @@ Off by default, under **Wiki links**.
 | `[[#Text]]` | a heading in this document |
 
 A bare name resolves against the folder this document is in and nowhere else,
-which is not what Obsidian does with one. With a library file, a link to a page
-that is not there is marked. [The whole of it](../linking/).
+which isn't what Obsidian does with one. With a library file, a link to a page
+that isn't there is marked. [Linking Documents](../linking/) has the whole of
+it.
 
 ### Embeds
 
@@ -86,12 +91,12 @@ markdown image does:
 | `![[Engelbart.jpg\|100x145]]` | and told the picture's shape |
 | `![[Engelbart.jpg\|A portrait]]` | wording that is not a size is the alt text |
 
-An embed of anything that is not a picture - another document, a PDF, a sound
-file - is rendered as a link marked as an embed rather than as the thing
-itself. Putting one on the page means fetching it, and nothing can be fetched
-while a document is being rendered.
+An embed of anything that isn't a picture (another document, a PDF, a sound
+file) is rendered as a link marked as an embed rather than as the thing itself.
+Putting one on the page means fetching it, and nothing can be fetched while a
+document is being rendered.
 
-### Naming a block
+### Naming a Block
 
 A paragraph, a list item, a quote or a table can be named, so a wiki link can
 point straight at it:
@@ -105,7 +110,7 @@ The build fails on a clean checkout. ^37066d
 ^hosts
 ```
 
-The marker is not shown. `[[Runbook#^37066d]]` links to the block it names. A
+The marker isn't shown. `[[Runbook#^37066d]]` links to the block it names. A
 heading is named by its own words instead, `[[Runbook#Rollback]]`.
 
 ## Lists
@@ -131,7 +136,7 @@ Term
 
 ## Callouts
 
-Three syntaxes, all rendered the same way. GitHub alerts:
+There are three syntaxes, all rendered the same way. GitHub alerts:
 
 ```markdown
 > [!NOTE]
@@ -189,7 +194,7 @@ matter:
 ```
 ````
 
-### Block height
+### Block Height
 
 `short` caps a block at about ten lines and `medium` at about twenty-five, and
 either scrolls inside rather than running down the page. `full` is the default
@@ -205,56 +210,56 @@ same thing in every theme and follow the **Code text size** setting. Ten lines
 is roughly a paragraph of prose; twenty-five is over half a laptop window, so a
 capped block still has the text before and after it on screen with it.
 
-There is a page setting for the default, **Block height** in the **Code blocks**
-group, so a page can make every block medium without touching the documents. A
-word on a fence beats it, the way `wrap` and `numbers` already do.
+**Block height** in the **Code blocks** group sets the default for the page, so
+a page can make every block medium without touching the documents. A word on a
+fence beats it, the way `wrap` and `numbers` already do.
 
-A capped block prints whole. There is no scrolling on paper, and printing the
-first ten lines of a listing and losing the rest is worse than printing all of
-it.
+A capped block prints whole. There's no scrolling on paper, and printing only
+the first ten lines of a listing would lose the rest.
 
-### Full size
+### Full Size
 
 A block with more to show than it is showing carries an Expand button beside
 Copy, and clicking the block opens it too. It opens in the same overlay a
 picture and a diagram use, uncapped, and Escape or a click outside closes it
-again. Selecting code still selects, and Copy still copies without opening
-anything.
+again.
+
+Selecting code still selects, and Copy still copies without opening anything.
 
 Which blocks offer it is decided by measuring the rendered block rather than by
 reading the markdown: one capped by its height, one whose lines run past the
 column, or one longer than the window. A short block that already fits is left
-alone, because a control on every two line fence is clutter on the thing a
-document is mostly made of.
+alone, because a control on every two line fence would be clutter.
 
 The **Click a picture, diagram or code block to see it full size** setting
 turns all three off together.
 
 ### Code from a URL
 
-A fence with no body can say where its code is, and the block is filled in once
-that address answers:
+A runbook usually wants the twenty lines it's talking about, not the whole
+file. A fence with no body can say where its code is, and the block is filled
+in once that address answers:
 
 ````markdown
 ```ts src="https://github.com/contoso/tools/blob/main/src/cache.ts#L10-L20"
 ```
 ````
 
-`#L10-L20` and `#L10` take those lines out of the fetched file, which is what
-makes this worth using: a runbook wants the twenty lines it is talking about,
-not the whole file. Both are what GitHub puts in the address bar when you click
-a line number, so the address you copy out of a browser is the address to
-paste. A `github.com/.../blob/...` link is translated to the raw host that
-returns the file, the same way a link to another document is.
+`#L10-L20` and `#L10` take those lines out of the fetched file. Both are what
+GitHub puts in the address bar when you click a line number, so the address you
+copy out of a browser is the address to paste. A `github.com/.../blob/...` link
+is translated to the raw host that returns the file, the same way a link to
+another document is.
 
 The fetch happens after the document is drawn, so nothing waits on it. Until
-the address answers the block says which server it is waiting for, and if it
-never answers it says that instead of staying empty. The other server decides
-whether this page may read it at all: it has to allow cross-origin requests,
-and most do not. GitHub's raw host does.
+the address answers, the block says which server it's waiting for. If it never
+answers, the block says that instead of staying empty.
 
-What comes back is text. It is highlighted with the language on the fence and
-escaped exactly as a block typed into the document is, never rendered as
+The other server decides whether this page may read it at all. It has to allow
+cross-origin requests, and most don't. GitHub's raw host does.
+
+What comes back is text. It's highlighted with the language on the fence and
+escaped exactly as a block typed into the document is, **never** rendered as
 markup. A fence that has both a body and a `src` shows the body.
 
 ## Tables
@@ -272,10 +277,11 @@ padded out to the table and a row with too many is trimmed to it.
 The pipe in a wiki link is content rather than a cell boundary, so
 `[[Deploy runbook|how we ship]]` is a link inside a table without needing the
 escape. Obsidian documents the escaped form for exactly this case and it still
-works; the bare pipe is what a folder of notes arrives full of, because it is
-what Obsidian writes everywhere outside a table. Brackets that are not a wiki
-link do not protect anything: `[[1,2],[3,4]]` is an array, and the pipe after it
-ends the cell like any other.
+works. The bare pipe is what a folder of notes arrives full of, because it's
+what Obsidian writes everywhere outside a table.
+
+Brackets that aren't a wiki link don't protect anything: `[[1,2],[3,4]]` is an
+array, and the pipe after it ends the cell like any other.
 
 `^^` merges a cell with the one above it, and a doubled `||` mid-row runs a
 cell across the column to its right:
@@ -298,9 +304,9 @@ cell across the column to its right:
 | `![Alt](flow.png "A caption")` | a figure with a visible caption |
 | `![Alt](flow.png){.center}` | placed against the page's own setting |
 
-An image that is a paragraph of its own can be clicked to see it full size.
+An image that's a paragraph of its own can be clicked to see it full size.
 
-## Diagrams and maths
+## Diagrams and Maths
 
 ````markdown
 ```mermaid
@@ -327,11 +333,14 @@ works inside a list item and inside a quote.
 
 With **Tags** on, `#recipe` and a nested `#work/urgent` are shown as tags
 rather than as words with a hash in front, the way a note written in Obsidian
-writes them. A tag holds letters, digits, `_`, `-` and `/`, has to contain at
-least one character that is not a digit, and cannot be joined onto the end of a
-word, so `C#` and `#1984` are not tags. They are styled and nothing more: this
-web part cannot see the other documents in a library, so a tag that looked like
-a link would go nowhere.
+writes them.
+
+A tag holds letters, digits, `_`, `-` and `/`, has to contain at least one
+character that isn't a digit, and can't be joined onto the end of a word, so
+`C#` and `#1984` aren't tags.
+
+They're styled and nothing more: this web part can't see the other documents in
+a library, so a tag that looked like a link would go nowhere.
 
 Frontmatter tags are read as well, written any of the three ways:
 
@@ -367,7 +376,7 @@ A claim[^1].
 [^1]: The support for it.
 ```
 
-## The contents
+## The Contents
 
 `[[toc]]` on a line of its own puts a contents where you write it. A list of
 links to headings under a *Contents* heading counts too, and either is used in
@@ -390,7 +399,7 @@ tags: [ops, sharepoint]
 
 ## Raw HTML
 
-Escaped unless **Allow raw HTML in markdown** is on. Callout titles are escaped
-either way. With the setting on the page is sanitised: formatting tags and
-embeds from a few known hosts are kept, and scripting is not. See
+Raw HTML is escaped unless **Allow raw HTML in markdown** is on. Callout titles
+are escaped either way. With the setting on the page is sanitised: formatting
+tags and embeds from a few known hosts are kept, and scripting is **not**. See
 [Security](../docs/#security).

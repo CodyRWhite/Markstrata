@@ -1,18 +1,17 @@
 # Settings
 
-Every field in the property pane, in the order the pane puts them. Most of this
-page is about **Markstrata - Markdown**, whose pane has five pages, and follows
-them: **Content**, **Appearance**, **Code**, **Contents** and **Chrome**.
+Looking for what a switch in the property pane does? Every field is here, in
+the order the pane puts them. Most of this page is about **Markstrata -
+Markdown** and follows the five pages of its pane: **Content**, **Appearance**,
+**Code**, **Contents** and **Chrome**.
 
 **Markstrata - HTML** shares almost all of those, and
 [the HTML web part](#the-html-web-part) near the end covers what is its own.
 
-Three subjects have pages of their own here, because they are behaviours rather
-than settings and explaining them properly takes more than a table row:
-[linking between documents](../linking/),
-[what a reader sees around a document](../reading/), and
-[editing in the page](../editing/). This page names the settings and says where
-they are; those pages say what happens.
+Three subjects have pages of their own, because they're behaviours rather than
+settings: [linking between documents](../linking/), [what a reader sees around
+a document](../reading/), and [editing in the page](../editing/). This page
+names the settings and says where they are. Those pages say what happens.
 
 [[toc]]
 
@@ -26,9 +25,9 @@ Where the markdown comes from. Three sources, one of which is usually right.
 | **Library file** | A `.md` file in a document library, chosen with **Document library**, **Folder** and **Markdown file**. **Folder** lists the folders inside other folders too, as paths like `Runbooks/Database`, so a wiki kept more than one level deep can be pointed at. |
 | **File URL** | Any address that returns markdown. SharePoint addresses are requested with your sign-in; other sites have to allow cross-origin requests. |
 
-A library file is usually the right answer. The markdown stays in SharePoint
-where it can be versioned, permissioned and edited by people who never touch the
-page, and it is the only source that can do any of the things on the
+A library file is usually the right answer. The markdown stays in SharePoint,
+where it can be versioned, permissioned and edited by people who never touch
+the page. It's also the only source that can do any of the things on the
 [linking page](../linking/), because those need a folder of other documents to
 look in.
 
@@ -60,11 +59,12 @@ editing anything.
 
 ### Pictures
 
-**Picture alignment** places any picture that is a paragraph of its own: left,
-centred or right. Left is the default, which is how markdown has always rendered
-a block image and what GitHub and Obsidian both do. A picture inside a sentence
-is not moved: it sits on the baseline of the text around it, and shifting it
-would take the sentence with it.
+**Picture alignment** places any picture that's a paragraph of its own: left,
+centred or right. Left is the default, which is how markdown has always
+rendered a block image and what GitHub and Obsidian both do.
+
+A picture inside a sentence isn't moved. It sits on the baseline of the text
+around it, and shifting it would take the sentence with it.
 
 A document can place one picture itself, whatever the page is set to, by giving
 it a class:
@@ -83,7 +83,7 @@ it when there is more to see than it is showing.
 ### The page
 
 **Fill the available height** gives the web part at least the room below where
-it starts, so a short document does not stop halfway down and leave the page
+it starts, so a short document doesn't stop halfway down and leave the page
 canvas showing under it.
 
 ## Code
@@ -113,8 +113,8 @@ export function resolveMode(mode: ColorMode): ResolvedMode {
   as the code*, which is the default, *Short, about ten lines* or *Medium, about
   twenty-five lines*. [More about block height](../syntax/#block-height).
 
-Any block can override the page on its own fence, and can call out the lines
-that matter, which is the convention Docusaurus and VitePress use:
+Any block can override the page on its own fence. It can also call out the
+lines that matter, the way Docusaurus and VitePress do:
 
 | Flag | Effect |
 |---|---|
@@ -125,10 +125,10 @@ that matter, which is the convention Docusaurus and VitePress use:
 | `{2,4-6}` | Call out those lines and fade the rest |
 
 Single lines, ranges and both together all work. The rest of the block is faded
-rather than the called lines being tinted, because a tint has to be a colour and
-a colour behind syntax highlighting either fights it or is too faint to see.
-Hovering the block brings all of it back, and printing never fades anything,
-since there is no hover on paper.
+rather than the called lines being tinted, because a colour behind syntax
+highlighting either fights it or is too faint to see. Hovering the block brings
+all of it back, and printing never fades anything, since there's no hover on
+paper.
 
 Diff blocks tint whole lines, so `+` and `-` read at a glance.
 
@@ -149,8 +149,8 @@ axis rather than wrapping:
 
 > [!NOTE] Diagrams need a current browser
 > Mermaid 12 targets ES2024 and Safari 17.4, which means iOS 17 or later. On an
-> older browser the diagram library does not load and each diagram shows a
-> message in its place; the rest of the document renders normally.
+> older browser the diagram library doesn't load and each diagram shows a
+> message in its place. The rest of the document renders normally.
 
 ### Maths and HTML
 
@@ -165,8 +165,8 @@ axis rather than wrapping:
 **Let readers sort a table** puts sorting on the column headers.
 [How a column's type is worked out](../reading/#sorting).
 
-A long table keeps its header row in view while the rows go past whether sorting
-is on or not.
+A long table keeps its header row in view while the rows go past, whether
+sorting is on or not.
 
 ## Contents
 
@@ -177,9 +177,9 @@ the content, or switches it off. **Deepest heading in the contents** decides how
 far down it reaches, and **Contents width** how much room a sidebar takes.
 **Heading link anchors** put a link beside each heading.
 
-All four are covered at length under
-[the contents](../reading/#the-contents), including what happens when the
-document writes a contents of its own, which is that the document wins.
+All four are covered at length under [the contents](../reading/#the-contents).
+That includes what happens when the document writes a contents of its own: the
+document wins.
 
 ### Links between documents
 
@@ -193,12 +193,15 @@ Those three are the subject of [linking documents](../linking/), along with the
 document in the library.
 
 **Tags** shows `#recipe` and a nested `#work/urgent` as tags rather than as
-words with a hash in front, the way a note written in Obsidian writes them. It
-is off by default. A tag holds letters, digits, `_`, `-` and `/`, has to contain
-at least one character that is not a digit, and cannot be joined onto the end of
-a word, so `C#` and `#1984` are not tags. They are styled and nothing more: this
-web part cannot see the other documents in a library, so a tag that looked like
-a link would go nowhere.
+words with a hash in front, the way a note written in Obsidian writes them.
+It's off by default.
+
+A tag holds letters, digits, `_`, `-` and `/`, has to contain at least one
+character that isn't a digit, and can't be joined onto the end of a word, so
+`C#` and `#1984` aren't tags.
+
+They're styled and nothing more: this web part can't see the other documents in
+a library, so a tag that looked like a link would go nowhere.
 
 ## Chrome
 
@@ -217,7 +220,7 @@ or *Never*. [How the trail works](../linking/#the-trail-back-out).
 scrolls under it. It rests below the page's own bars rather than behind them,
 and headings scrolled to land below it.
 
-[What each control does](../reading/#the-toolbar).
+[What Each Control Does](../reading/#the-toolbar)
 
 ### Export
 
@@ -226,23 +229,23 @@ document out as pages and hands them to the browser's print dialog, where
 **Save as PDF** writes the file.
 
 **Cover page** and **Contents page** decide what goes in front of the document.
-The contents carries the page number each heading landed on, which is the thing
-a printed document cannot otherwise have: nothing knows what page a heading is
-on until the pages exist.
+The contents carries the page number each heading landed on. A printed document
+can't otherwise have that, because nothing knows what page a heading is on
+until the pages exist.
 
 **Start each section on a new page** is off by default. It suits a reference
 read a section at a time and wastes paper on a short runbook.
 
-[What an export contains](../reading/#export).
+[What an Export Contains](../reading/#export)
 
 ### Share
 
-**Show share button** copies a link to the document on screen, which is not the
+**Show share button** copies a link to the document on screen, which isn't the
 same as the page's own address once a reader has followed a link. It needs
 **Open a linked document here**, since that setting is what opens the link at
 the other end.
 
-[What the link looks like](../reading/#share).
+[What the Link Looks Like](../reading/#share)
 
 ### File information
 
@@ -251,29 +254,29 @@ file's name, when it was last changed and by whom. **Keep it in view while
 scrolling** pins it to the bottom of the web part rather than leaving it at the
 end of the document.
 
-Both need a file from a document library, since that is the only source with any
+Both need a file from a document library, since that's the only source with any
 of those to show.
 
-## The HTML web part
+## The HTML Web Part
 
-**Markstrata - HTML** draws an HTML document instead of a markdown one. It is a
+**Markstrata - HTML** draws an HTML document instead of a markdown one. It's a
 separate web part with a separate entry in the toolbox, and you can put one of
 each on a page.
 
-Everything around the document is the same: the theme, the toolbar, the contents
-list, the trail through linked documents, the file footer, the export options,
-reading time, the button back to the top. Every setting above that is not about
-markdown itself applies here too, in the same place in the pane.
+Everything around the document is the same: the theme, the toolbar, the
+contents list, the trail through linked documents, the file footer, the export
+options, reading time, the button back to the top. Every setting above that
+isn't about markdown itself applies here too, in the same place in the pane.
 [See it running](../html/).
 
-What is different is on two pages of its own.
+What's different has two pages of its own in the pane.
 
-### The stylesheet
+### The Stylesheet
 
 The stylesheet is chosen separately from the document, on its own page of the
-pane, with its own library, folder and file pickers. That is the point of it:
-one file in a library can dress every HTML web part in a site, and changing that
-one file changes all of them at once.
+pane, with its own library, folder and file pickers. That way one file in a
+library can dress every HTML web part in a site, and changing that one file
+changes all of them at once.
 
 | Source | What it does |
 |---|---|
@@ -285,14 +288,15 @@ one file changes all of them at once.
 A document's own `<style>` block still applies on top of whatever the pane
 names, so one document can vary without the rest of them moving.
 
-A stylesheet that will not load is a message above the document, never a failure
-to draw it. The document is what somebody came to read and it is readable
+If a stylesheet won't load, a message says so above the document, and the
+document is still drawn. It's what somebody came to read, and it's readable
 unstyled.
 
 ### Render mode
 
-How much of the page the document is allowed to be part of. The three answers
-are different bargains rather than three ways of doing one thing.
+The render mode decides how much of the page the document is allowed to be part
+of. The three modes are different bargains rather than three ways of doing one
+thing.
 
 | Mode | What you get | What it costs |
 |---|---|---|
@@ -301,10 +305,12 @@ are different bargains rather than three ways of doing one thing.
 | Frame | A document of its own, in a sandbox. Nothing in the page can reach it and nothing in it can reach the page. The only mode where scripts can run | No zooming, no sorting, nothing to export, and the contents list is drawn inside the frame |
 
 In inline mode the stylesheet is rewritten so that it applies only inside the
-web part: an author's `body { background: black }` becomes a rule about their own
-document. In shadow mode no rewriting is needed, because the boundary is what
-contains it. The theme's custom properties do cross a boundary, so a document
-there can use `var(--strata-bg)` and follow the reader's light or dark choice on
+web part: an author's `body { background: black }` becomes a rule about their
+own document.
+
+In shadow mode no rewriting is needed, because the boundary is what contains
+it. The theme's custom properties do cross the boundary, so a document there
+can use `var(--strata-bg)` and follow the reader's light or dark choice on
 purpose.
 
 Headings are given ids in every mode, using the same rule markdown uses, so a
@@ -313,31 +319,32 @@ Hand-written HTML rarely carries any. An id the author wrote is never rewritten.
 
 ### Scripts
 
-Off by default. Offered in frame mode only, because a sandboxed frame is the
-only place a script can run without being able to reach the page around it or
-your SharePoint sign-in.
+Scripts are off by default. They're offered in frame mode only, because a
+sandboxed frame is the only place a script can run without being able to reach
+the page around it or your SharePoint sign-in.
 
 > [!IMPORTANT] Turning scripts on stops the document being cleaned up
 > Sanitising is what removes the scripts, so with the setting on, everything in
 > the file runs. The sandbox is what contains it. Only turn it on for a file you
 > trust, from a library you control.
 
-With scripts off, the frame is given `allow-same-origin`, which is safe because
-there is no script in it to use it, and useful because it is what lets the web
+With scripts off, the frame is given `allow-same-origin`. That's safe because
+there's no script in it to use it, and useful because it's what lets the web
 part measure the document and fit the frame to it. Links to neighbouring
 documents replace the page, which is what following a link should do.
 
-With scripts on, the frame is an opaque origin instead: it cannot see the page
-and the page cannot see in. `allow-same-origin` and `allow-scripts` are never
-granted together, because together they are not a sandbox at all. Top navigation
-is withheld as well, since a script could rewrite a link's address, so links
-open in a new tab. And **Fit content** is not offered, because a frame that
-cannot be read cannot be measured.
+With scripts on, the frame is an opaque origin instead: it can't see the page
+and the page can't see in. `allow-same-origin` and `allow-scripts` are
+**never** granted together, because together they aren't a sandbox at all.
+
+Top navigation is withheld as well, since a script could rewrite a link's
+address, so links open in a new tab. And **Fit content** isn't offered, because
+a frame that can't be read can't be measured.
 
 Scripts are also paused while the page is being edited. An author arranging a
 page is clicking on web parts to select them, not reading a document.
 
-### Height, full bleed and narrow screens
+### Height, Full Bleed and Narrow Screens
 
 | Setting | What it does |
 |---|---|
@@ -347,20 +354,23 @@ page is clicking on web parts to select them, not reading a document.
 | Full bleed | Takes the reading measure off, so the document uses the whole width. Worth it for a dashboard, a wide table or a diagram; not for prose |
 | Show on narrow screens | Off hides the whole web part below 600px |
 
-**Show on narrow screens** is a width and not a device. SPFx does not say
+**Show on narrow screens** goes by width, not by device. SPFx doesn't say
 whether a web part is being drawn in the mobile app or in an email, so nothing
 here claims to know. Use it for a document laid out wide, which reads better
 hidden than squeezed.
 
-### Writing a stylesheet that follows light and dark
+### Writing a Stylesheet That Follows Light and Dark
 
-There is one format, and it works in all three render modes. Two rules to it.
+There's one format, and it works in all three render modes. It has two rules.
 
-**Take colours from the theme's own tokens** rather than writing them out. They
-are custom properties on the web part, the full list is in
-[THEMES.md](https://github.com/CodyRWhite/Markstrata/blob/main/THEMES.md), and
-they change with the theme and the mode on their own. A fallback after the comma
-is worth writing: it is what a reader sees if a token is ever renamed.
+**Take colours from the theme's own tokens** rather than writing them out.
+They're custom properties on the web part, and they change with the theme and
+the mode on their own.
+[THEMES.md](https://github.com/CodyRWhite/Markstrata/blob/main/THEMES.md) has
+the full list.
+
+A fallback after the comma is worth writing: it's what a reader sees if a token
+is ever renamed.
 
 ```css
 .card {
@@ -370,7 +380,7 @@ is worth writing: it is what a reader sees if a token is ever renamed.
 }
 ```
 
-**Select on `[data-strata-mode]`** for anything the tokens do not cover, a
+**Select on `[data-strata-mode]`** for anything the tokens don't cover, a
 shadow or a picture swap being the usual reasons. The attribute is on the
 element your stylesheet applies to, so start the selector with it:
 
@@ -384,10 +394,12 @@ if a document needs to differ by theme as well.
 
 > [!TIP] Writing the stylesheet with a language model
 > [css-for-an-llm.md](../css-for-an-llm.md) is one file written to be handed to
-> one: the two rules above, what each render mode changes, what the scoping does
-> to a selector, what the sanitiser removes, and the complete token list. Paste
-> it or point the model at it. The token list is generated from the stylesheets,
-> so it cannot go stale behind you.
+> one. It has the two rules above, what each render mode changes, what the
+> scoping does to a selector, what the sanitiser removes, and the complete
+> token list.
+>
+> Paste it or point the model at it. The token list is generated from the
+> stylesheets, so it can't go stale behind you.
 
 > [!IMPORTANT] Do not use `prefers-color-scheme`
 > It follows the operating system, and the web part follows the setting in the
@@ -397,48 +409,51 @@ if a document needs to differ by theme as well.
 
 Both rules work inline, behind a shadow boundary and in a frame. A frame is a
 document of its own and nothing inherits into one, so the web part copies the
-theme's tokens and the two attributes into it; there is nothing to write
+theme's tokens and the two attributes into it. There's nothing to write
 differently.
 
-### Editing an HTML document
+### Editing an HTML Document
 
-The same split editor: the source on one side, a live preview on the other,
-Edit / Split / Preview, Ctrl+S, and one button that writes the document back to
-SharePoint.
+It's the same split editor: the source on one side, a live preview on the
+other, Edit / Split / Preview, Ctrl+S, and one button that writes the document
+back to SharePoint.
 
-The stylesheet is a tab beside the HTML rather than a third column, so whichever
-you are working on gets the whole width and the preview beside it is the same
-preview either way. That tab edits a stylesheet typed into the pane. One from a
-library or a URL belongs to that file, and other web parts are probably reading
-it, so it is shown read only with a line saying where it lives.
+The stylesheet is a tab beside the HTML rather than a third column, so
+whichever you're working on gets the whole width and the preview beside it is
+the same preview either way.
+
+That tab edits a stylesheet typed into the pane. One from a library or a URL
+belongs to that file, and other web parts are probably reading it, so it's
+shown read only with a line saying where it lives.
 
 The preview is the page's own rendering with the furniture switched off, so the
 render mode, the sanitising and the stylesheet narrowing are all the real ones.
-The one thing it cannot show is a document whose scripts run, because those are
-paused for anybody editing the page; the editor says so above the panes.
+The one thing it can't show is a document whose scripts run, because those are
+paused for anybody editing the page. The editor says so above the panes.
 
-### What is not in the HTML web part
+### What Is Not in the HTML Web Part
 
-Everything that is markdown syntax rather than a rendered document: syntax
-highlighting, the code block header and line numbers, Mermaid diagrams, KaTeX
-maths, wiki links, tags, heading anchors as a setting, and **Allow raw HTML**.
-The last one would be a switch allowing the web part to do its job.
+The HTML web part leaves out everything that's markdown syntax rather than a
+rendered document: syntax highlighting, the code block header and line numbers,
+Mermaid diagrams, KaTeX maths, wiki links, tags, heading anchors as a setting,
+and **Allow raw HTML**. The last one would be a switch allowing the web part to
+do its job.
 
-There is no **Fill the available height** toggle either. Height is one setting
-with three answers here, and two controls that can disagree about the same thing
-are worse than one.
+There's no **Fill the available height** toggle either. Height is one setting
+with three answers here, so two controls can't disagree about the same thing.
 
-### Security in the HTML web part
+### Security in the HTML Web Part
 
-The document is sanitised every time, in every mode, with one exception: a frame
-with scripts turned on, where the sandbox is the safety and the pane says so.
-The same sanitiser, with the same list, as the markdown web part's raw HTML
-setting above.
+The document is sanitised every time, in every mode, with one exception: a
+frame with scripts turned on, where the sandbox is the safety and the pane says
+so. It's the same sanitiser, with the same list, as the markdown web part's raw
+HTML setting.
 
 A `<style>` block is the one thing handled differently. The sanitiser removes
-one, and silently, so the styles are lifted out of the file before it is
+one, and silently. So the styles are lifted out of the file before it's
 sanitised and put back where they belong: narrowed to the web part in inline
 mode, inside the boundary in shadow mode, and inside the document in a frame.
+
 Without that step an author's document would render with none of their styling
 and nothing anywhere to explain it.
 
@@ -451,9 +466,9 @@ it, is taken off rather than rendered as a heading of its own keys. `title`,
 ## Defaults
 
 A web part you have just added starts on the **VS Code** theme in light mode,
-comfortable width, compact spacing, contents above the content, and line numbers
-on. It is as tall as its content, wiki links are off, tags are off and raw HTML
-is off. Every one of those is a setting.
+comfortable width, compact spacing, contents above the content, and line
+numbers on. It's as tall as its content, wiki links are off, tags are off and
+raw HTML is off. Every one of those is a setting you can change.
 
 ## Security
 
@@ -463,9 +478,9 @@ is off. Every one of those is a setting.
 > `securityLevel: 'strict'` and HTML labels disabled, so diagram text can never
 > become markup.
 
-With the setting on, the rendered page is sanitised before anybody sees it. That
-matters because in a document library the author is everybody with write access
-to the library, which is not the same set of people as the readers.
+With the setting on, the rendered page is sanitised before anybody sees it.
+That matters because in a document library the author is everybody with write
+access to the library, which isn't the same set of people as the readers.
 
 Gone: `<script>` in every spelling, every `on*` handler, a `javascript:` address
 in an `href` or a `src` however it is written, and `<object>`, `<embed>`,
@@ -475,31 +490,30 @@ Kept: ordinary formatting HTML. `<sub>`, `<sup>`, `<kbd>`, `<br>`, `<details>`,
 `<summary>`, tables, and a `<div>` or `<span>` with a class.
 
 `<iframe>` is kept as well, because an embedded video is usually the reason the
-setting is on at all, but only when it points at a host on a fixed list: YouTube
-and its no-cookie address, Vimeo, Microsoft Stream, Forms, Power BI, Teams, any
-SharePoint address on any tenant, and the site the page itself is on. Anywhere
-else and the frame is dropped.
+setting is on at all. It only survives when it points at a host on a fixed
+list: YouTube and its no-cookie address, Vimeo, Microsoft Stream, Forms, Power
+BI, Teams, any SharePoint address on any tenant, and the site the page itself
+is on. Anywhere else and the frame is dropped.
 
 The host is read from the parsed address rather than matched in the text, so a
-URL that merely mentions an allowed host is not one. An `srcdoc` is dropped
+URL that merely mentions an allowed host isn't one. An `srcdoc` is dropped
 whatever the host, because a frame carrying its own document never visits the
 host it names.
 
-Sanitising is done with DOMPurify rather than by hand. HTML sanitisation by
-regular expression is the most reliably-got-wrong thing in this field: the
+Sanitising is done with DOMPurify rather than by regular expression. The
 parser, not the pattern, decides what a tag is, and only a parser can see
 through an encoded `javascript:` or a stray control character.
 
 `npm audit --omit=dev` reports no advisories: nothing that ships to the browser
 has a known vulnerability.
 
-## Going further
+## Going Further
 
 | Where | What is there |
 |---|---|
 | [Install](../install/) | The package, the App Catalog, upgrades |
 | [Microsoft Teams](../teams/) | The same web part as a channel tab |
-| [The HTML web part](../html/) | Markstrata - HTML, running in your browser |
+| [The HTML Web Part](../html/) | Markstrata - HTML, running in your browser |
 | [css-for-an-llm.md](../css-for-an-llm.md) | The CSS authoring rules, in one file to give a language model |
 | [Syntax](../syntax/) | Every piece of markdown, with what it turns into |
 | [THEMES.md](https://github.com/CodyRWhite/Markstrata/blob/main/THEMES.md) | The token contract, and how to add a fourth theme |
