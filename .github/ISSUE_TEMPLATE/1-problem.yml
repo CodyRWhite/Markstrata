@@ -1,0 +1,45 @@
+name: Problem with the web part
+description: Something doesn't work, looks wrong, or works differently than the docs say.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping! Leave out tenant names, site addresses, people's names and text from internal documents, also in pictures.
+  - type: input
+    id: version
+    attributes:
+      label: Markstrata version
+      description: The four-part number of the package in your app catalog.
+      placeholder: "0.0.24.2"
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Browser, and where it runs
+      description: The browser with its version, and a SharePoint page, a Teams tab or a full-page app.
+      placeholder: Edge 143, on a SharePoint page
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where the document comes from
+      description: A library on a communication site or a team site, a file URL, or text typed into the web part. Say so if it's an HTML file.
+      placeholder: Markdown file in a library on a communication site
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: What to do to see it, with the settings that matter. The shortest piece of Markdown that shows the problem helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened
+      description: What do you see, and what did you expect? For a message, copy its text. For a wrong look, name the theme and add a picture.
+    validations:
+      required: true

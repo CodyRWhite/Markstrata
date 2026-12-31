@@ -13,6 +13,11 @@ chore/<short-description>        tooling, dependencies, docs
 `main` is the release branch. Open a pull request from the feature branch;
 CI builds, lints, tests and packages every pull request.
 
+**The templates are checked.** Issues and pull requests need text under each
+heading. Tick each line of the checklist, or write `(n/a: reason)` after it. A
+comment says what is still missing, and an edit runs the check again. An
+incomplete issue closes after 14 days without an answer.
+
 ## Commits
 
 - **Subject line** in the imperative mood, under ~70 characters: "Add container
