@@ -11,7 +11,7 @@ chore/<short-description>        tooling, dependencies, docs
 ```
 
 `main` is the release branch. Open a pull request from the feature branch;
-CI builds, lints, tests and packages every push.
+CI builds, lints, tests and packages every pull request.
 
 ## Commits
 
@@ -61,7 +61,7 @@ part put away while it's still starting.
 
 SPFx removed the local workbench and the hosted one needs a tenant, so this is
 as close to running the web part as you get locally. CI runs `harness:drive` on
-every push.
+every pull request.
 
 ## Hosts the Harness Cannot Reach
 

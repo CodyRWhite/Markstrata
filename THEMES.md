@@ -163,10 +163,11 @@ Wiki.js classes map on too: `is-info` → info, `is-warning` → warning,
    theme files must declare an identical set of tokens, each palette hue must
    be an `R, G, B` triple in both modes, and no structural rule may hard-code a
    colour.
-2. **Import it** in `MarkstrataWebPart.ts` next to the other theme imports.
+2. **Import it** in `MarkstrataWebPart.ts` and `MarkstrataHtmlWebPart.ts`, next to
+   the other theme imports.
 3. **Offer it in the pane.** Add `{ key: 'mytheme', text: 'My theme' }` to
-   `THEME_FAMILIES` in `utils/ThemeManager.ts`, and add `ThemeFamily` to the
-   union type.
+   `THEME_FAMILIES` in `utils/ThemeManager.ts`, and add `mytheme` to the
+   `ThemeFamily` union type.
 4. **Theme the diagrams.** Add a `mytheme-light` and `mytheme-dark` entry to
    `MERMAID_PALETTES` in the same file so diagrams follow, and a font stack in
    `FONT_STACKS`.

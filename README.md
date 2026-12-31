@@ -182,7 +182,7 @@ renderer classes into a browser page and checks the toolbar, contents tracking,
 copy buttons, theme switching, diagram re-rendering, image loading and the live
 preview. A second page runs the web part itself against stand-ins for
 SharePoint: its start-up, its property pane and its disposal. CI runs both on
-every push.
+every pull request.
 
 Markstrata also runs as a **Teams tab**: a channel's Files are a SharePoint
 library, so the same web part configured against the same libraries works
