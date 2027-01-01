@@ -21,6 +21,25 @@ updates:
         update-types:
           - 'version-update:semver-major'
           - 'version-update:semver-minor'
+      # SPFx pins the parser that goes with this plugin, and npm refuses to
+      # install a newer plugin beside it. Both move when SPFx moves.
+      - dependency-name: '@typescript-eslint/*'
+        update-types:
+          - 'version-update:semver-major'
+          - 'version-update:semver-minor'
+      # Paged.js 0.5.0 reads the rules of every stylesheet on the page. The
+      # browser refuses that for a stylesheet from another host, so the PDF
+      # export would lay out nothing. Look again when a later version is out.
+      - dependency-name: pagedjs
+        update-types:
+          - 'version-update:semver-major'
+          - 'version-update:semver-minor'
+      # Mermaid 13 is a rewrite, and draws gantt labels smaller than the web
+      # part asks for. It gets a change of its own, with every diagram looked
+      # at in every theme, and must not hold up the rest of its group.
+      - dependency-name: mermaid
+        update-types:
+          - 'version-update:semver-major'
 
     groups:
       markdown:
